@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Dinner HQ</title>
+<style>
+:root{--wine:#641c35;--green:#315c46;--gold:#c6a45b;--ink:#27312b;--muted:#68766f;--cream:#fbfaf6;--line:#e2e7e1;--pale:#edf3ee;--white:#fff;--shadow:0 8px 28px rgba(35,45,38,.08)}
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#4e182b,var(--wine));color:#fff;padding:28px max(20px,calc((100vw - 1180px)/2)) 24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;opacity:.78;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:8px 0}
+header p{max-width:780px;margin:10px 0 0;color:#f4e9ed}
+.shell{max-width:1180px;margin:auto;padding:20px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;background:#f5f4ef;z-index:5}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;white-space:nowrap;color:var(--muted);cursor:pointer}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:var(--shadow)}
+.card h2,.card h3{font-family:Georgia,serif;margin:0 0 10px;color:var(--wine)}
+h2{font-size:27px}h3{font-size:21px}
+.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.stat{background:var(--pale);border-radius:12px;padding:14px}.stat strong{display:block;font-size:24px;color:var(--green)}
+button,.button{background:var(--green);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:#f1f3ef;color:var(--green);border:1px solid var(--line)}
+button.danger{background:#8b3347}
+input,select{font:inherit;border:1px solid #cfd8d0;border-radius:8px;padding:9px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
+label{font-weight:650}
+.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.controls>div{display:grid;gap:4px}
+.progress{height:9px;background:#e8ece7;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+.list{display:grid;gap:7px}
+.shop-row{display:grid;grid-template-columns:24px minmax(160px,1fr) minmax(170px,1.2fr) auto;gap:10px;align-items:center;border-bottom:1px solid #edf0eb;padding:8px 0}
+.shop-row.done .item-name{text-decoration:line-through;color:#87918b}
+.pill{display:inline-block;background:#f4edf0;color:var(--wine);font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
+.category{margin:18px 0 8px;font-size:16px;color:var(--green);font-weight:800}
+.recipe{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:16px}
+.recipe ul{margin:6px 0;padding-left:20px}.recipe li{margin:4px 0}
+.ingredient-checklist{list-style:none!important;padding:0!important;margin:8px 0!important;display:grid;gap:7px}
+.ingredient-checklist li{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin:0!important}
+.ingredient-checklist li.checked{background:var(--pale);color:#68766f}
+.ingredient-checklist li.checked span{text-decoration:line-through}
+.ingredient-checklist input{margin-top:3px;flex:0 0 auto}
+.link-hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+
+.recipe-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.meta{background:var(--pale);color:var(--green);padding:5px 9px;border-radius:8px;font-size:12px;font-weight:750}
+.step{padding:10px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}
+.note{background:#fff8e9;border-left:4px solid var(--gold);padding:11px 13px;border-radius:7px;color:#65542d;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.timeline-wrap{overflow-x:auto;padding-bottom:8px}
+.timeline{min-width:760px;position:relative}
+.time-head,.time-row{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:center}
+.time-head{font-size:11px;color:var(--muted);margin-bottom:6px}
+.scale{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:5px}
+.time-row{padding:8px 0;border-bottom:1px solid #edf0eb}
+.task-name{font-weight:700}.task-name small{display:block;color:var(--muted);font-weight:400}
+.track{height:26px;background:#f1f3ef;border-radius:7px;position:relative}
+.bar{position:absolute;top:3px;height:20px;border-radius:5px;background:linear-gradient(90deg,#63836d,#315c46);color:#fff;font-size:10px;display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden}
+.bar.rest{background:#c6a45b;color:#352d1c}.bar.prep{background:#8b6072}
+.timeline-row-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.timeline-row-controls input{width:65px;padding:5px}
+.done-task{opacity:.48}.done-task .task-name{text-decoration:line-through}
+.wine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.wine-item{border:1px solid var(--line);border-radius:12px;padding:13px}
+.wine-item strong{display:block;color:var(--wine)}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:25px}
+@media(max-width:700px){.shell{padding:12px}.shop-row{grid-template-columns:24px 1fr;}.shop-row .qty,.shop-row .notes{grid-column:2}.recipe{grid-template-columns:1fr}.card{padding:14px}.time-head,.time-row{grid-template-columns:145px 1fr}}
+@media print{header,.tabs,button,.no-print{display:none!important}.panel{display:block!important;page-break-after:always}.card{box-shadow:none;break-inside:avoid}body{background:#fff}.shell{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">The Christmas dinner project</div>
+ <h1>Christmas Dinner HQ</h1>
+ <p>One place for the shopping, recipes, wine, cocktails and a live cooking run-sheet. Built around 6 adults and 4 children, with generous leftovers.</p>
+</header>
+<div class="shell">
+<nav class="tabs" aria-label="Sections">
+ <button class="tab active" data-tab="overview">Overview</button>
+ <button class="tab" data-tab="shopping">Shopping list</button>
+ <button class="tab" data-tab="menu">Menu & recipes</button>
+ <button class="tab" data-tab="wine">Wine list</button>
+ <button class="tab" data-tab="cocktails">Cocktails</button>
+ <button class="tab" data-tab="timings">Cooking timeline</button>
+</nav>
+
+<section id="overview" class="panel active">
+ <div class="grid">
+  <div class="stat"><span class="sub">Menu items under your control</span><strong>11</strong><span class="sub">Ham excluded — bought by you, cooked by someone else</span></div>
+  <div class="stat"><span class="sub">Shopping progress</span><strong id="overviewProgress">0%</strong><span class="sub" id="overviewCount">0 of 0 items ticked off</span></div>
+  <div class="stat"><span class="sub">Festive margarita batch</span><strong>24</strong><span class="sub">Four each for six adults, if desired</span></div>
+  <div class="stat"><span class="sub">Dinner target</span><strong id="overviewMealTime">15:00</strong><span class="sub">Change this in Cooking timeline</span></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h2>The agreed menu</h2>
+  <div class="grid">
+   <div><h3>Roasts & centrepieces</h3><ul><li>Falleninch turkey crown, 4–4.5kg</li><li>Unsmoked ham / gammon, 3–3.5kg — cooked by someone else</li><li>Fallow / Ben Slater-inspired roast potatoes with beef dripping</li></ul></div>
+   <div><h3>Vegetables & sides</h3><ul><li>Adam Byatt buttered parsnips</li><li>Tom Kerridge shredded sprouts with bacon and chestnuts</li><li>Three-cheese cheesy leeks</li><li>Marco Pierre White braised red cabbage</li><li>Buttered Chantenay carrots</li><li>Purple sprouting broccoli</li></ul></div>
+   <div><h3>Extras</h3><ul><li>Tom Kerridge black pudding stuffing balls</li><li>Adam Byatt Yorkshire puddings</li><li>Chicken-wing, white-wine gravy</li><li>After Eights and a tub of chocolates</li></ul></div>
+  </div>
+  <div class="note">Recipe quantities and timings below are working planning estimates. Check the turkey supplier's weight-specific cooking guidance and use a meat thermometer; the timeline is editable to suit your oven and serving plan.</div>
+ </div>
+ <div class="card">
+  <h2>How to use the app</h2>
+  <p>Tick items as you shop, open each menu item for its ingredient and prep checklist, and set your serving time in the timeline tab. The timeline recalculates automatically and lets you tick off each task as you go.</p>
+  <button onclick="showTab('timings')">Set dinner time</button>
+  <button class="secondary" onclick="showTab('shopping')">Open shopping list</button>
+ </div>
+</section>
+
+<section id="shopping" class="panel">
+ <div class="card">
+  <div class="controls">
+   <div style="flex:1;min-width:200px"><label for="shopSearch">Find an item</label><input id="shopSearch" placeholder="Search ingredients, drinks, household…" style="width:100%"></div>
+   <div><label for="shopFilter">Show</label><select id="shopFilter"><option value="all">Everything</option><option value="needed">Still to buy</option><option value="done">Ticked off</option></select></div>
+   <button class="secondary" onclick="resetShopping()">Reset ticks</button>
+   <button onclick="window.print()">Print list</button>
+  </div>
+  <div style="margin:14px 0 7px;display:flex;justify-content:space-between"><strong id="shopCount">0 / 0 purchased</strong><span class="sub" id="shopPct">0%</span></div>
+  <div class="progress"><span id="shopProgress"></span></div>
+ </div>
+ <div id="shoppingList" class="card"></div>
+</section>
+
+<section id="menu" class="panel">
+ <div class="card">
+  <h2>Menu & recipe cards</h2>
+  <p class="sub">The core menu, excluding ham. Tick ingredients as you buy or allocate them; matching items will automatically tick off on the master shopping list. Prep and cooking times are planning estimates.</p>
+  <div class="grid" id="recipeCards"></div>
+ </div>
+ <div id="recipeDetail"></div>
+</section>
+
+<section id="wine" class="panel">
+ <div class="card">
+  <h2>Waitrose wine shortlist</h2>
+  <p class="sub">The examples selected from our earlier Tom Gilbey / Waitrose shortlist. Prices are the earlier indicative figures, not live-checked prices. Drinking wine is kept separate from cooking wine.</p>
+  <div class="controls"><div><label for="wineFilter">Filter</label><select id="wineFilter"><option value="all">All styles</option><option>Red</option><option>White</option><option>Riesling</option><option>Sparkling</option></select></div></div>
+  <div class="wine-grid" id="wineList" style="margin-top:14px"></div>
+ </div>
+ <div class="card"><h3>Separate cooking wine — not part of the drinking list</h3><ul><li><strong>White wine – COOKING ONLY:</strong> generous amount for the chicken-wing gravy stock (allow 2 bottles as a working shop quantity).</li><li><strong>Red wine – COOKING ONLY:</strong> for the braised red cabbage and gravy.</li></ul><div class="note">The earlier Waitrose drinking-wine list is a separate purchase. You said you would add drinking wine and beer separately.</div></div>
+</section>
+
+<section id="cocktails" class="panel">
+ <div class="card">
+  <h2>Christmas cocktails</h2>
+  <div class="grid">
+   <div class="wine-item">
+    <span class="pill">Main festive cocktail</span><h3>Christmas cranberry margarita</h3>
+    <p>Bright lime, tequila, orange liqueur and cranberry with a little agave and cinnamon.</p>
+    <strong>Batch for 24 cocktails</strong>
+    <ul><li>1.2L blanco tequila</li><li>600ml Cointreau / triple sec</li><li>600ml fresh lime juice</li><li>600ml cranberry juice</li><li>240ml agave syrup</li><li>Pinch of cinnamon, to taste</li></ul>
+    <p><strong>Method:</strong> Mix the liquid ingredients in advance and chill. Shake individual servings hard with ice, then strain over fresh ice. Do not add ice to the full batch.</p>
+    <p><strong>Garnish:</strong> Half salt / half cinnamon-sugar rim, rosemary sprig and fresh cranberries.</p>
+   </div>
+   <div class="wine-item">
+    <span class="pill">Also on the drinks plan</span><h3>Negroni</h3>
+    <p>Campari, sweet vermouth and gin in equal parts.</p>
+    <strong>Per drink</strong><ul><li>25ml gin</li><li>25ml Campari</li><li>25ml sweet vermouth</li></ul>
+    <p><strong>Method:</strong> Stir with ice until chilled; strain over a large cube. Garnish with orange peel.</p>
+    <p class="sub">Shopping list retains one bottle each of Campari, sweet vermouth and gin as a working allowance. Add oranges if you want fresh peel garnish.</p>
+   </div>
+  </div>
+ </div>
+ <div class="card"><h3>Margarita shopping checklist</h3><div id="margChecklist" class="list"></div><div class="note" style="margin-top:12px">Ice is explicitly included in the main shopping list: allow 5–6kg for the margaritas, plus any extra serving ice you prefer.</div></div>
+</section>
+
+<section id="timings" class="panel">
+ <div class="card">
+  <h2>Christmas Day cooking timeline</h2>
+  <p class="sub">Choose when you want to sit down. The run-sheet moves automatically. Task durations and offsets can be edited, and each task can be ticked off.</p>
+  <div class="controls">
+   <div><label for="mealTime">Target meal time</label><input id="mealTime" type="time" value="15:00"></div>
+   <div><label for="mealDate">Christmas Day</label><input id="mealDate" type="date" value="2026-12-25"></div>
+   <button class="secondary" onclick="resetTimeline()">Reset suggested timings</button>
+  </div>
+  <div class="grid" style="margin-top:14px">
+   <div class="stat"><span class="sub">First scheduled task</span><strong id="firstStart">08:00</strong></div>
+   <div class="stat"><span class="sub">Tasks completed</span><strong id="timelineDone">0 / 0</strong></div>
+   <div class="stat"><span class="sub">Target serve</span><strong id="timelineServe">15:00</strong></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Visual cooking timeline</h3>
+  <div class="timeline-wrap"><div class="timeline" id="timeline"></div></div>
+  <p class="sub">Green bars are cooking / prep tasks; gold is resting time; mauve is advance prep. Tasks may overlap where practical. Use the duration and “finish before serving” fields to tailor the plan.</p>
+ </div>
+ <div class="card">
+  <h3>Task controls</h3>
+  <div id="taskControls"></div>
+ </div>
+ <div class="card">
+  <h3>Advance preparation</h3>
+  <ul><li><strong>Day before:</strong> make the chicken-wing stock / gravy base, braise the red cabbage, prepare stuffing balls, and assemble cheesy leeks if your chosen recipe allows.</li><li><strong>Christmas morning:</strong> peel and hold potatoes and vegetables appropriately; prepare herb butter; set out serving dishes and roasting tins.</li><li><strong>Before serving:</strong> finish gravy with turkey juices, cook quick vegetables last, and keep Yorkshire puddings for the final oven window.</li></ul>
+  <div class="note">Turkey timing is deliberately a planning placeholder. Confirm the exact roasting time with the supplier's instructions for your crown and verify safe doneness with a probe thermometer at the thickest part. Resting is separately shown in the timeline.</div>
+ </div>
+</section>
+<div class="footer">Christmas Dinner HQ · Progress is saved in this browser on this device. Use the print button for a paper shopping list.</div>
+</div>
+
+<script>
+const shopGroups = [
+["Meat & poultry",[
+["Turkey crown","4–4.5kg","Falleninch; main roast"],["Unsmoked ham / gammon joint","3–3.5kg","Buy; someone else cooks it"],["Sausage meat","2 Waitrose packs; aim for about 750g total","Black pudding stuffing balls"],["Black pudding","250g","Stuffing balls"],["Chicken wings","1.5–2kg","Roast for homemade gravy stock"],["Streaky bacon","Quantity to decide","Can be used in sprouts / general"],["Bacon lardons","About 200g","Tom Kerridge sprouts; can substitute chopped streaky bacon"]]],
+["Vegetables & fruit",[
+["Maris Piper potatoes","About 3.5kg","Roast potatoes"],["Parsnips","1.5–1.75kg","Buttered parsnips"],["Baby Chantenay carrots","1.5kg","Buttered carrots"],["Leeks","4 large / 1.2–1.5kg","Cheesy leeks"],["Brussels sprouts","1.25kg","Shredded sprouts"],["Purple sprouting broccoli","1–1.2kg","Butter and lemon"],["Red cabbage","1 large","Braised red cabbage"],["White onions","Allow 5–6","Turkey, stuffing and gravy"],["Shallots","Quantity to decide","From supplied list"],["Carrots for stock","2","Gravy stock"],["Celery","2 sticks","Gravy stock"],["Garlic","1 bulb / several large cloves","Turkey, leeks, gravy"],["Lemons","2 packs listed; recipe needs at least 1–2","Turkey, stuffing, broccoli"],["Limes","Allow 24 for margaritas; check existing 2 packs","Margarita juice"],["Apple","1","Optional for red cabbage"],["Cooked chestnuts","225g","Sprouts"],["Pistachios","Quantity to decide","From supplied list"],["Dried apricots","Quantity to decide","From supplied list"]]],
+["Herbs & seasoning",[
+["Thyme","2 bunches","Turkey, gravy, leeks"],["Sage","1 large bunch / pack","Stuffing"],["Rosemary","1 pack","Turkey, sprouts, garnish"],["Bay leaves","1 pack","Stock / cooking"],["Salt","As needed","General; cocktail rim"],["Black pepper","As needed","General"],["Whole cloves","1 small pack","Whole spice; not garlic cloves"],["Nutmeg","1","Stuffing / cheesy leeks"],["Dried mixed herbs","1 tsp","Stuffing"],["Ground cinnamon","1 small jar","Festive margaritas and rim"]]],
+["Dairy & eggs",[
+["Butter","2 packets listed; allow at least 500g plus extra","Across sides and Yorkshire puddings"],["Grated cheddar","1 bag / about 225g","Cheesy leeks"],["Gruyère","About 115g","Cheesy leeks"],["Parmesan","About 75g","Cheesy leeks"],["Single pouring cream","1 large pot","Cheesy leeks"],["Milk","About 525ml plus white sauce allowance","Yorkshire puddings / sauce"],["Eggs","10","Yorkshire puddings"],["Milk powder","Quantity to decide","Retained from Hannah's list"]]],
+["Sides & cooking essentials",[
+["Plain / white flour","1kg bag","Yorkshire puddings, white sauce, gravy"],["Breadcrumbs","About 120g","Stuffing balls"],["Beef dripping","Enough for potatoes and Yorkshire pudding tins","Replaces goose fat"],["Olive oil","1 bottle / as needed","Stuffing / general"],["Chicken stock","About 2 litres as needed","Supplement chicken-wing stock"],["White wine — COOKING ONLY","2 bottles as working allowance","Chicken-wing gravy stock; keep separate from drinking wine"],["Red wine — COOKING ONLY","1 bottle / enough","Braised red cabbage and gravy"],["White wine vinegar","1 bottle","Red cabbage"],["Brown sugar","As needed","Red cabbage"],["Honey","1 jar","Ham glaze if needed by person cooking"],["English mustard","1 jar","Ham / general"],["Dijon mustard","1 jar","Cheesy leeks"],["Cranberry sauce","1 jar","Accompaniment"],["Chicken gravy granules","1 pack","Optional backup only"],["Goldenfields oil","1 bottle; product to confirm","Retained from supplied list"],["Additional large roasting tin","1","Equipment"]]],
+["Drinks — no wine or beer",[
+["Coke","2 litres","No ham-cooking allowance"],["Sprite","Quantity to decide","Soft drinks"],["Irn-Bru","Quantity to decide","Soft drinks"],["Campari","1 bottle suggested","Negronis"],["Sweet vermouth","1 bottle suggested","Negronis"],["Gin","1 bottle suggested","Negronis"],["Cider","Quantity to decide",""],["Sherry","1 bottle",""],["Sparkling water","Quantity to decide",""],["Orange juice","Quantity to decide",""],["Cranberry juice","1 litre","Margaritas"],["Blanco tequila","2 × 70cl bottles","24 margaritas"],["Cointreau / triple sec","1 × 70cl bottle","24 margaritas"],["Agave syrup","1 bottle; at least 250ml","24 margaritas"],["Fresh cranberries","1 punnet","Garnish"]]],
+["Ice, dessert & snacks",[
+["ICE","5–6kg minimum","Explicitly for margaritas; consider extra for serving drinks"],["After Eights","1 box","Dessert"],["Tub of assorted chocolates","1 tub","Dessert"],["Crisps","Quantity to decide","Snacks"]]],
+["Household",[
+["Washing-up liquid","1 bottle",""],["Foil","1 roll / pack",""],["Bin bags","1 pack",""]]]
+];
+let checked = JSON.parse(localStorage.getItem("xmasShopChecked")||"{}");
+let recipeIngredientChecked = JSON.parse(localStorage.getItem("xmasRecipeIngredients")||"{}");
+
+// Each recipe ingredient checkbox can tick one or more matching entries in the master shop.
+const recipeShopLinks = {
+ turkey: [["Turkey crown"],["Butter"],["Thyme","Rosemary"],["Garlic"],["Lemons"],["Salt","Black pepper"],["White onions"]],
+ potatoes: [["Maris Piper potatoes"],["Beef dripping"],["Salt"]],
+ parsnips: [["Parsnips"],["Butter"],["Salt"]],
+ sprouts: [["Brussels sprouts"],["Bacon lardons"],["Cooked chestnuts"],["Butter"],["Rosemary"],["Salt","Black pepper"]],
+ leeks: [["Leeks"],["Grated cheddar"],["Gruyère"],["Parmesan"],["Butter","Plain / white flour"],["Milk"],["Single pouring cream"],["Garlic","Thyme","Dijon mustard"],["Breadcrumbs","Nutmeg","Salt","Black pepper"]],
+ cabbage: [["Red cabbage"],["Red wine — COOKING ONLY"],["White wine vinegar"],["Brown sugar"],["Apple"],["Bay leaves","Whole cloves"],["Salt","Black pepper"]],
+ carrots: [["Baby Chantenay carrots"],["Butter"],["Salt"]],
+ broccoli: [["Purple sprouting broccoli"],["Butter","Olive oil"],["Salt"],["Lemons"]],
+ stuffing: [["Sausage meat"],["Black pudding"],["White onions"],["Sage"],["Breadcrumbs"],["Dried mixed herbs"],["Nutmeg","Lemons"],["Olive oil","Salt","Black pepper"]],
+ yorkshires: [["Eggs"],["Plain / white flour"],["Milk"],["Salt"],["Beef dripping"]],
+ gravy: [["Chicken wings"],["White wine — COOKING ONLY"],["White onions","Carrots for stock","Celery"],["Garlic","Thyme","Rosemary","Bay leaves"],["Chicken stock"],["Butter","Plain / white flour"],["Turkey crown"],["Red wine — COOKING ONLY"]]
+};
+function linkedShopKeys(recipeId, ingredientIndex) {
+ const names = (recipeShopLinks[recipeId]||[])[ingredientIndex] || [];
+ const all = allShopItems();
+ return names.flatMap(name => {
+   const found = all.find(x => x.item.toLowerCase() === name.toLowerCase());
+   return found ? [found.key] : [];
+ });
+}
+function saveRecipeIngredients(){localStorage.setItem("xmasRecipeIngredients",JSON.stringify(recipeIngredientChecked));}
+
+const recipes = [
+{id:"turkey",name:"Roast turkey crown",style:"Classic herb butter",prep:25,cook:135,rest:40,serves:"6 adults + 4 children",ingredients:["4–4.5kg turkey crown","250g softened butter (working estimate)","Thyme and rosemary","Garlic","1 lemon","Salt and black pepper","1 onion for the roasting tin"],steps:["Bring the crown out of the fridge in good time according to food-safety guidance; pat the skin dry.","Mix butter with chopped thyme, rosemary, crushed garlic, lemon zest, salt and pepper.","Carefully loosen the breast skin and push some herb butter underneath; rub the remainder over the skin.","Roast according to the supplier's weight-specific instructions. Baste only if useful; avoid repeatedly opening the oven.","Check the thickest part with a probe thermometer and follow the supplier / food-safety guidance for safe core temperature.","Rest loosely covered for around 30–40 minutes before carving; keep the resting juices for gravy."],notes:"The 135-minute cook is a placeholder for timeline planning, not a definitive instruction. Follow Falleninch's guidance for the actual crown and verify doneness with a probe."},
+{id:"potatoes",name:"Crispy roast potatoes",style:"Fallow / Ben Slater-inspired; beef dripping",prep:25,cook:75,rest:0,serves:"About 3.5kg",ingredients:["3.5kg Maris Piper potatoes","Beef dripping","Salt"],steps:["Peel and cut potatoes into even chunks.","Parboil in salted water until the edges are beginning to soften.","Drain thoroughly and allow steam to escape; rough up the edges.","Preheat a roasting tray with a generous layer of beef dripping until hot.","Carefully add potatoes, turn to coat and roast, turning occasionally, until deeply golden and crisp.","Season with salt just before serving."],notes:"Use beef dripping, not goose fat. Oven temperature and exact cooking time depend on oven space and the turkey schedule; plan around 75 minutes and adjust."},
+{id:"parsnips",name:"Buttered parsnips",style:"Adam Byatt-inspired",prep:15,cook:35,rest:0,serves:"1.5–1.75kg",ingredients:["1.5–1.75kg parsnips","About 250g butter (working estimate)","Salt"],steps:["Peel and trim parsnips; cut larger ones lengthways so pieces are similar in size.","Cook until just tender using the selected Adam Byatt method.","Finish by tossing / glazing in butter and seasoning with salt.","Keep warm briefly and serve glossy and tender."],notes:"Keep to the buttered Adam Byatt version agreed. The exact recipe quantities should be checked against the source recipe before cooking."},
+{id:"sprouts",name:"Shredded Brussels sprouts",style:"Tom Kerridge-inspired with bacon & chestnuts",prep:15,cook:15,rest:0,serves:"1.25kg",ingredients:["1.25kg Brussels sprouts","About 200g bacon lardons","225g cooked chestnuts","Butter","Rosemary","Salt and pepper"],steps:["Trim and finely shred the sprouts.","Cook the lardons until their fat renders and they begin to colour.","Add butter and shredded sprouts; cook briskly until tender but still vibrant.","Fold through chopped chestnuts and rosemary; season and serve."],notes:"The agreed version includes bacon and chestnuts. If using streaky bacon instead of lardons, chop it into small pieces."},
+{id:"leeks",name:"Three-cheese cheesy leeks",style:"Creamy baked gratin",prep:20,cook:35,rest:5,serves:"4 large leeks",ingredients:["4 large leeks (1.2–1.5kg)","225g cheddar","115g Gruyère","75g Parmesan","Butter and plain flour","Milk and single cream","Garlic, thyme and Dijon mustard","Breadcrumbs; nutmeg, salt and pepper"],steps:["Wash leeks carefully and cut into even lengths or thick slices.","Cook until just tender, then drain well so the gratin does not become watery.","Make a white sauce with butter, flour and milk; enrich with a little cream.","Season with garlic, thyme, Dijon and nutmeg; melt in cheddar and Gruyère.","Arrange leeks in a baking dish, cover with sauce, top with Parmesan and breadcrumbs.","Bake until bubbling and golden; rest for a few minutes before serving."],notes:"The quantities are the agreed working version. You approved the richer cheddar, Gruyère and Parmesan combination."},
+{id:"cabbage",name:"Braised red cabbage",style:"Marco Pierre White-inspired",prep:20,cook:100,rest:0,serves:"1 large cabbage",ingredients:["1 large red cabbage","Red wine — COOKING ONLY","White wine vinegar","Brown sugar","1 apple (working option)","Bay leaves and warming spices","Salt and pepper"],steps:["Finely shred the cabbage and prepare the apple if using.","Combine cabbage with red wine, vinegar, brown sugar, bay and warming spices.","Cover and braise gently until tender, stirring occasionally and adding a splash of liquid if needed.","Taste and balance sweet, sour and seasoning; reduce excess liquid to a glossy finish.","This is an excellent make-ahead side; cool and refrigerate promptly, then reheat thoroughly."],notes:"Keep red wine clearly labelled COOKING ONLY on the shopping list. Apple and spices are the working version to confirm against the exact recipe."},
+{id:"carrots",name:"Buttered Chantenay carrots",style:"Simple buttered side",prep:5,cook:15,rest:0,serves:"1.5kg",ingredients:["1.5kg baby Chantenay carrots","Butter","Salt","Optional parsley"],steps:["Wash and trim carrots; keep similar-sized carrots together.","Boil or steam until just tender, retaining a little bite.","Drain well and toss with butter and salt.","Serve immediately; add parsley only if wanted."],notes:"Simple, clean and not overcomplicated."},
+{id:"broccoli",name:"Purple sprouting broccoli",style:"Lightly cooked with butter & lemon",prep:8,cook:7,rest:0,serves:"1–1.2kg",ingredients:["1–1.2kg purple sprouting broccoli","Butter or olive oil","Salt","Lemon"],steps:["Trim the woody ends and rinse.","Steam or boil briefly until just tender, keeping the stems with a little bite.","Drain well and finish with butter, salt and a squeeze of lemon.","Serve immediately."],notes:"Buy purple sprouting broccoli as agreed, not generic broccoli."},
+{id:"stuffing",name:"Black pudding stuffing balls",style:"Tom Kerridge-inspired",prep:25,cook:30,rest:5,serves:"About 24–28 balls",ingredients:["750g sausage meat (Hannah's list: 2 Waitrose packs; check pack weight)","250g black pudding","3 onions","Fresh sage","About 120g breadcrumbs","1 tsp dried mixed herbs","Nutmeg and lemon zest","Olive oil, salt and pepper"],steps:["Finely chop and soften onions; cool before mixing.","Crumble black pudding and combine with sausage meat, onion, chopped sage, breadcrumbs, herbs, nutmeg and lemon zest.","Season and mix evenly; shape into 24–28 balls.","Arrange on a tray and roast until browned and cooked through.","Rest briefly before serving."],notes:"The ingredient quantities are the working recipe notes from the menu plan. Ensure the sausage meat is thoroughly cooked."},
+{id:"yorkshires",name:"Yorkshire puddings",style:"Adam Byatt recipe",prep:10,cook:25,rest:30,serves:"12–16",ingredients:["10 eggs","350g plain flour","525ml milk","5g salt","Beef dripping for tins"],steps:["Whisk eggs, flour, milk and salt into a smooth batter.","Rest the batter for around 30 minutes (or longer chilled, then bring back towards room temperature).","Heat beef dripping in the tin until very hot.","Pour batter into the hot fat and bake without opening the oven until well risen and deeply golden.","Serve immediately."],notes:"Working quantities previously agreed. A 30-minute batter rest is included in prep/rest timing."},
+{id:"gravy",name:"Chicken-wing & turkey gravy",style:"Roasted wing stock with plenty of white wine",prep:35,cook:150,rest:0,serves:"About 1.5–2L finished gravy",ingredients:["1.5–2kg chicken wings","White wine — COOKING ONLY (allow 2 bottles as a working shop quantity)","2 onions, 2 carrots and 2 celery sticks","Garlic, thyme, rosemary and bay","Chicken stock / water as needed","Turkey roasting juices","Butter and flour to thicken","Red wine — COOKING ONLY, optional splash for depth"],steps:["Roast chicken wings with roughly chopped onions, carrots, celery and garlic until deeply browned.","Transfer to a large pot; deglaze the roasting tray with generous white wine, scraping up the caramelised fond.","Add the wine and tray juices to the pot with herbs; add stock / water to cover and simmer gently to extract flavour.","Strain and reduce to a concentrated stock. This stage can be done the day before and chilled promptly.","On Christmas Day, make a roux with butter and flour or thicken to preference; whisk in hot stock.","Finish with the turkey roasting juices, taste and adjust seasoning. Keep hot and serve."],notes:"Chicken wings are specifically allocated to the gravy stock. The 2-bottle white-wine allowance is a shopping estimate; use to taste and reduce well."}
+];
+const wines=[
+["Red","De Loach OFS Pinot Noir","2 bottles","Earlier indicative £15"],
+["Red","Cune Rioja","2 bottles","Earlier indicative £10"],
+["Red","Shug Carneros Pinot Noir","1 bottle","Earlier indicative £26"],
+["White","Villa Maria Private Bin Sauvignon Blanc","2 bottles","Earlier indicative £11"],
+["White","No.1 La Val Albariño","2 bottles","Earlier indicative £14"],
+["White","Palacio de Fefiñanes Albariño","1 bottle","Earlier indicative £18"],
+["Riesling","Dr Loosen Grey Slate Riesling","2 bottles","Earlier indicative £10.25"],
+["Riesling","Leitz Magdalenenkreuz Riesling Kabinett","1 bottle","Earlier indicative £14.50"],
+["Sparkling","Cuvée Royale Crémant de Limoux","2 bottles","Earlier indicative £10"],
+["Sparkling","Nyetimber Classic Cuvée","2 bottles","Earlier indicative £29"]
+];
+let timelineTasks=[
+{id:"stock",name:"Roast wings & make gravy stock",detail:"Can be done the day before; chill promptly",duration:150,finishBefore:0,kind:"prep",done:false},
+{id:"vegprep",name:"Peel / trim vegetables and set stations",detail:"Keep prepared vegetables safely chilled",duration:45,finishBefore:330,kind:"prep",done:false},
+{id:"turkey",name:"Roast turkey crown",detail:"Use supplier timing and probe; placeholder cook duration",duration:135,finishBefore:40,kind:"cook",done:false},
+{id:"restturkey",name:"Rest turkey before carving",detail:"Keep loosely covered; use juices for gravy",duration:40,finishBefore:0,kind:"rest",done:false},
+{id:"potatoes",name:"Roast potatoes in beef dripping",detail:"Parboil / rough up before the hot fat",duration:75,finishBefore:0,kind:"cook",done:false},
+{id:"parsnips",name:"Cook buttered parsnips",detail:"Adam Byatt-style side",duration:35,finishBefore:5,kind:"cook",done:false},
+{id:"leeks",name:"Bake cheesy leeks",detail:"Can be assembled earlier; bake until golden",duration:35,finishBefore:5,kind:"cook",done:false},
+{id:"cabbage",name:"Reheat / finish braised red cabbage",detail:"Ideally made the day before",duration:25,finishBefore:5,kind:"cook",done:false},
+{id:"stuffing",name:"Bake black pudding stuffing balls",detail:"Check sausage meat is cooked through",duration:30,finishBefore:5,kind:"cook",done:false},
+{id:"sprouts",name:"Cook shredded sprouts with bacon & chestnuts",detail:"Cook close to serving",duration:15,finishBefore:0,kind:"cook",done:false},
+{id:"carrots",name:"Boil and butter Chantenay carrots",detail:"Cook until just tender",duration:15,finishBefore:0,kind:"cook",done:false},
+{id:"broccoli",name:"Steam purple sprouting broccoli",detail:"Quick final vegetable",duration:7,finishBefore:0,kind:"cook",done:false},
+{id:"yorkshire",name:"Bake Yorkshire puddings",detail:"Batter resting time is scheduled separately below",duration:25,finishBefore:0,kind:"cook",done:false},
+{id:"batter",name:"Mix and rest Yorkshire pudding batter",detail:"Mix earlier; rest around 30 minutes",duration:30,finishBefore:75,kind:"prep",done:false},
+{id:"gravyfinish",name:"Finish gravy with turkey juices",detail:"Thicken, season and keep hot",duration:20,finishBefore:5,kind:"cook",done:false}
+];
+let timelineState=JSON.parse(localStorage.getItem("xmasTimeline")||"null")||timelineTasks;
+function saveShop(){localStorage.setItem("xmasShopChecked",JSON.stringify(checked));}
+function showTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="timings")renderTimeline();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function allShopItems(){return shopGroups.flatMap(([cat,items])=>items.map((x,i)=>({cat,item:x[0],qty:x[1],note:x[2],key:cat+"|"+x[0]})));}
+function renderShopping(){
+ const q=(document.getElementById("shopSearch").value||"").toLowerCase(),filter=document.getElementById("shopFilter").value,root=document.getElementById("shoppingList");root.innerHTML="";
+ let total=0,done=0;
+ shopGroups.forEach(([cat,items])=>{
+  const matches=items.filter(x=>{const key=cat+"|"+x[0],is=!!checked[key];return (!q||(cat+" "+x.join(" ")).toLowerCase().includes(q))&&(filter==="all"||(filter==="done"&&is)||(filter==="needed"&&!is));});
+  if(!matches.length)return;
+  const h=document.createElement("div");h.className="category";h.textContent=cat;root.appendChild(h);
+  const list=document.createElement("div");list.className="list";root.appendChild(list);
+  matches.forEach(x=>{const key=cat+"|"+x[0];const row=document.createElement("div");row.className="shop-row"+(checked[key]?" done":"");
+   row.innerHTML=`<input type="checkbox" ${checked[key]?"checked":""} aria-label="Mark ${x[0]} purchased"><div class="item-name"><strong>${x[0]}</strong></div><div class="qty">${x[1]}</div><div class="notes sub">${x[2]}</div>`;
+   row.querySelector("input").addEventListener("change",e=>{checked[key]=e.target.checked;saveShop();renderShopping();});list.appendChild(row);
+  });
+ });
+ const all=allShopItems();total=all.length;done=all.filter(x=>checked[x.key]).length;
+ document.getElementById("shopCount").textContent=`${done} / ${total} purchased`;document.getElementById("shopPct").textContent=Math.round(done/total*100)+"%";document.getElementById("shopProgress").style.width=(done/total*100)+"%";
+ document.getElementById("overviewProgress").textContent=Math.round(done/total*100)+"%";document.getElementById("overviewCount").textContent=`${done} of ${total} items ticked off`;
+}
+function resetShopping(){if(confirm("Clear all shopping ticks?")){checked={};saveShop();renderShopping();}}
+document.getElementById("shopSearch").addEventListener("input",renderShopping);document.getElementById("shopFilter").addEventListener("change",renderShopping);
+function renderRecipes(){
+ const cards=document.getElementById("recipeCards");cards.innerHTML="";
+ recipes.forEach(r=>{const b=document.createElement("button");b.className="secondary";b.style.textAlign="left";b.innerHTML=`<strong>${r.name}</strong><br><small>${r.style} · ${r.prep}m prep · ${r.cook}m cook</small>`;b.onclick=()=>renderRecipe(r.id);cards.appendChild(b);});
+ renderRecipe("turkey");
+}
+function renderRecipe(id){
+ const r=recipes.find(x=>x.id===id),root=document.getElementById("recipeDetail");
+ const ingredientRows = r.ingredients.map((ingredient,i)=>{
+   const key = r.id+"|"+i, isChecked = !!recipeIngredientChecked[key];
+   return `<li class="${isChecked?"checked":""}"><input type="checkbox" data-recipe-ingredient="${i}" ${isChecked?"checked":""} aria-label="Tick ${ingredient} on shopping list"><span>${ingredient}</span></li>`;
+ }).join("");
+ root.innerHTML=`<div class="card"><h2>${r.name}</h2><p class="sub">${r.style}</p><div class="recipe-meta"><span class="meta">Prep: ${r.prep} min</span><span class="meta">Cook: ${r.cook} min</span><span class="meta">Rest: ${r.rest} min</span><span class="meta">${r.serves}</span></div><div class="recipe"><div><h3>Ingredients</h3><ul class="ingredient-checklist">${ingredientRows}</ul><p class="link-hint">Tick an ingredient here to automatically tick its matching item(s) on the main shopping list. These checks are saved on this device.</p></div><div><h3>Method</h3>${r.steps.map((s,i)=>`<div class="step"><strong>${i+1}.</strong> ${s}</div>`).join("")}</div></div><div class="note" style="margin-top:14px">${r.notes}</div></div>`;
+ root.querySelectorAll("[data-recipe-ingredient]").forEach(box=>box.addEventListener("change",e=>{
+   const index=+e.target.dataset.recipeIngredient, ingredientKey=r.id+"|"+index;
+   recipeIngredientChecked[ingredientKey]=e.target.checked;
+   saveRecipeIngredients();
+   if(e.target.checked){
+     linkedShopKeys(r.id,index).forEach(shopKey=>{checked[shopKey]=true;});
+     saveShop();
+     renderShopping();
+   }
+   e.target.closest("li").classList.toggle("checked",e.target.checked);
+ }));
+}
+function renderWines(){const f=document.getElementById("wineFilter").value;document.getElementById("wineList").innerHTML=wines.filter(w=>f==="all"||w[0]===f).map(w=>`<div class="wine-item"><span class="pill">${w[0]}</span><strong>${w[1]}</strong><p>${w[2]}</p><span class="sub">${w[3]} · Check current Waitrose availability and price</span></div>`).join("");}
+document.getElementById("wineFilter").addEventListener("change",renderWines);
+const margItems=[["Blanco tequila","2 × 70cl"],["Cointreau / triple sec","1 × 70cl"],["Fresh limes","Allow 24"],["Cranberry juice","1 litre"],["Agave syrup","At least 250ml"],["Fresh cranberries","1 punnet"],["Ground cinnamon","1 pack"],["Ice","5–6kg minimum"],["Salt","Already on main shop"],["Rosemary","Already on main shop"]];
+document.getElementById("margChecklist").innerHTML=margItems.map(x=>`<div class="shop-row"><span>✓</span><strong>${x[0]}</strong><span class="sub">${x[1]}</span></div>`).join("");
+function parseTime(t){const [h,m]=t.split(":").map(Number);return h*60+m;}
+function fmt(min){min=((min%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,"0")+":"+String(min%60).padStart(2,"0");}
+function renderTimeline(){
+ const meal=parseTime(document.getElementById("mealTime").value||"15:00");
+ const tasks=timelineState.map(t=>({...t,start:meal-t.finishBefore-t.duration,end:meal-t.finishBefore}));
+ const earliest=Math.min(...tasks.map(t=>t.start)),latest=meal,span=Math.max(60,latest-earliest);
+ document.getElementById("firstStart").textContent=fmt(earliest);document.getElementById("timelineServe").textContent=fmt(meal);
+ document.getElementById("overviewMealTime").textContent=fmt(meal);
+ const done=timelineState.filter(t=>t.done).length;document.getElementById("timelineDone").textContent=`${done} / ${timelineState.length}`;
+ const root=document.getElementById("timeline");
+ const ticks=[];for(let x=0;x<=span;x+=60)ticks.push({x,label:fmt(earliest+x)});
+ root.innerHTML=`<div class="time-head"><div>Task</div><div class="scale">${ticks.map(t=>`<span>${t.label}</span>`).join("")}</div></div>`+
+ tasks.sort((a,b)=>a.start-b.start).map(t=>{const left=(t.start-earliest)/span*100,width=t.duration/span*100;return `<div class="time-row ${t.done?"done-task":""}"><div class="task-name">${t.name}<small>${fmt(t.start)}–${fmt(t.end)} · ${t.duration} min</small></div><div class="track"><div class="bar ${t.kind}" style="left:${left}%;width:${Math.max(1,width)}%">${t.duration}m</div></div></div>`;}).join("");
+ document.getElementById("taskControls").innerHTML=timelineState.map((t,i)=>`<div class="shop-row ${t.done?"done-task":""}" style="grid-template-columns:24px minmax(150px,1fr) auto auto"><input type="checkbox" ${t.done?"checked":""} data-done="${i}"><div class="task-name">${t.name}<small>${t.detail}</small></div><label class="sub">Duration <input type="number" min="5" max="360" value="${t.duration}" data-duration="${i}"> min</label><label class="sub">Finish before serve <input type="number" min="0" max="600" value="${t.finishBefore}" data-offset="${i}"> min</label></div>`).join("");
+ document.querySelectorAll("[data-done]").forEach(el=>el.addEventListener("change",e=>{timelineState[+e.target.dataset.done].done=e.target.checked;saveTimeline();renderTimeline();}));
+ document.querySelectorAll("[data-duration]").forEach(el=>el.addEventListener("change",e=>{timelineState[+e.target.dataset.duration].duration=Math.max(5,+e.target.value||5);saveTimeline();renderTimeline();}));
+ document.querySelectorAll("[data-offset]").forEach(el=>el.addEventListener("change",e=>{timelineState[+e.target.dataset.offset].finishBefore=Math.max(0,+e.target.value||0);saveTimeline();renderTimeline();}));
+}
+function saveTimeline(){localStorage.setItem("xmasTimeline",JSON.stringify(timelineState));}
+function resetTimeline(){timelineState=timelineTasks.map(t=>({...t}));saveTimeline();document.getElementById("mealTime").value="15:00";renderTimeline();}
+document.getElementById("mealTime").addEventListener("input",renderTimeline);
+document.getElementById("mealDate").addEventListener("change",renderTimeline);
+renderShopping();renderRecipes();renderWines();renderTimeline();
+</script>
+</body>
+</html>
