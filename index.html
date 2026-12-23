@@ -130,13 +130,14 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 .mini-next .next-up-item{border-top-color:rgba(255,255,255,.14)}
 @media(max-width:700px){.mini-next{grid-column:1/-1}}
 @media(max-width:700px){.toasts{left:10px;right:10px;bottom:10px;width:auto;gap:6px}.toast{padding:9px 12px}.toast .toast-actions{margin-top:5px}.toast:nth-child(n+3){display:none}.tiles{grid-template-columns:1fr 1fr}.tile .tile-det{display:none}.tile .tile-count{font-size:22px}.tile button{position:static;margin-top:6px}}
-.tstep{display:grid;grid-template-columns:24px 62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-left:6px solid var(--cat,var(--green));border-radius:10px;background:#fff}
+.tstep{display:grid;grid-template-columns:24px 104px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-left:6px solid var(--cat,var(--green));border-radius:10px;background:#fff}
 .tstep .when{font-weight:700;font-size:16px}
 .tstep .ttl{font-weight:700}.tstep .det{font-size:13px;color:var(--muted)}
 .tstep .count{font-weight:700;font-size:15px;text-align:right;min-width:88px;color:var(--green)}
 .tstep .tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--cat,var(--green));margin-right:6px}
 .tstep.soon{background:#fff8e9}.tstep.soon .count{color:#8a6a1c}
 .tstep.due{background:#fbe9ed;animation:pulse 1.4s ease-in-out infinite}.tstep.due .count{color:#a3284a}
+.tstep.active,.tile.active{background:#eaf4ee}.tile.active .tile-count{color:var(--green)}.do-now-item.active{border-left-color:var(--green)}
 .tstep.done{opacity:.5}.tstep.done .ttl{text-decoration:line-through}.tstep.done .count{color:var(--muted)}
 .cat-turkey{--cat:var(--wine)}.cat-oven{--cat:#a8842f}.cat-hob{--cat:var(--green)}.cat-prep{--cat:#8b6072}.cat-serve{--cat:#c0392b}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 12px}
@@ -149,7 +150,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 .toast .toast-actions{display:flex;gap:6px;margin-top:8px}
 .toast button{padding:6px 10px;font-size:13px}
 .toast button.secondary{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
-@media(max-width:700px){.shell{padding:12px}.shop-row{grid-template-columns:24px 1fr;}.shop-row .qty,.shop-row .notes{grid-column:2}.recipe{grid-template-columns:1fr}.card{padding:14px}.clock-top{grid-template-columns:1fr}.tstep{grid-template-columns:24px 52px minmax(0,1fr)}.tstep .count{grid-column:3;text-align:left}.time-head,.time-row{grid-template-columns:145px 1fr}}
+@media(max-width:700px){.shell{padding:12px}.shop-row{grid-template-columns:24px 1fr;}.shop-row .qty,.shop-row .notes{grid-column:2}.recipe{grid-template-columns:1fr}.card{padding:14px}.clock-top{grid-template-columns:1fr}.tstep{grid-template-columns:24px minmax(0,1fr)}.tstep>*:not(input){grid-column:2}.tstep .count{text-align:left}.time-head,.time-row{grid-template-columns:145px 1fr}}
 @media print{header,.tabs,button,.no-print,.toasts,.clock-card{display:none!important}.panel{display:block!important;page-break-after:always}.card{box-shadow:none;break-inside:avoid}body{background:#fff}.shell{max-width:none}}
 </style>
 </head>
@@ -278,20 +279,21 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
  </div>
  <div class="card">
   <h3>Advance preparation</h3>
-  <ul><li><strong>Day before:</strong> make the chicken-wing stock / gravy base, braise the red cabbage, prepare stuffing balls, and assemble cheesy leeks if your chosen recipe allows.</li><li><strong>Christmas morning:</strong> peel and hold potatoes and vegetables appropriately; prepare herb butter; set out serving dishes and roasting tins.</li><li><strong>Before serving:</strong> finish gravy with turkey juices, cook quick vegetables last, and keep Yorkshire puddings for the final oven window.</li></ul>
-  <div class="note">Turkey timing is deliberately a planning placeholder. Confirm the exact roasting time with the supplier's instructions for your crown and verify safe doneness with a probe thermometer at the thickest part. Resting is separately shown in the timeline.</div>
+  <p>The Christmas Eve checklist, safety checks and "if the turkey runs late" plan are on the <strong>Christmas Day timer</strong> tab. This tab's tasks come from the same run sheet; edit durations here if you want to experiment.</p>
+  <button class="secondary" onclick="showTab('timer')">Open Christmas Day timer</button>
+  <div class="note" style="margin-top:12px">Turkey timing is a planning estimate. Follow the supplier's instructions for your crown and check it reaches 75°C in the centre with a probe thermometer. The 60-minute rest is shown separately.</div>
  </div>
 </section>
 <section id="timer" class="panel">
  <div class="card">
   <h2>Christmas Day timer</h2>
-  <p class="sub">Set when you want to sit down. Every step is worked out backwards from that time, including the turkey's rest. The big clock counts down to dinner, and the ring counts down to the next job. You'll get a warning before each step and an alert when it's due.</p>
+  <p class="sub">Built from the Kitchen Run Sheet. Set when you want to sit down, and every task is worked out backwards from that time, including the protected 60-minute turkey rest. The big clock counts down to dinner, and each task tile counts down to its own start. You'll get a warning before each task, an alert when it should start, and another when it should be finished.</p>
   <div class="controls timer-controls">
    <div><label for="tmDate">Christmas Day</label><input id="tmDate" type="date"></div>
    <div><label for="tmTime">Sit-down time</label><input id="tmTime" type="time"></div>
    <div><label for="tmWeight">Crown weight (kg)</label><input id="tmWeight" type="number" min="1.5" max="8" step="0.1"></div>
-   <div><label for="tmPerKg">Roast min per kg</label><input id="tmPerKg" type="number" min="20" max="50" step="1"></div>
-   <div><label for="tmRest">Rest + carve (min)</label><input id="tmRest" type="number" min="20" max="90" step="5"></div>
+   <div><label for="tmPerKg">Roast min per kg</label><input id="tmPerKg" type="number" min="20" max="60" step="1"></div>
+   <div><label for="tmRest">Turkey rest (min)</label><input id="tmRest" type="number" min="30" max="90" step="5"></div>
    <div><label for="tmWarn">Warn me (min before)</label><input id="tmWarn" type="text" style="width:110px" placeholder="10,5,1"></div>
   </div>
   <div class="controls" style="margin-top:12px">
@@ -314,14 +316,14 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
    </div>
    <div class="ring-wrap">
     <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true"><circle class="ring-bg" cx="105" cy="105" r="94" fill="none" stroke-width="12"/><circle class="ring-fg" id="tmRing" cx="105" cy="105" r="94" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6"/></svg>
-    <div class="ring-center"><div class="clock-label">Next step in</div><div class="ring-digits mono" id="tmNextCount">--:--</div><div class="next-title" id="tmNextTitle"></div></div>
+    <div class="ring-center"><div class="clock-label">Next task in</div><div class="ring-digits mono" id="tmNextCount">--:--</div><div class="next-title" id="tmNextTitle"></div></div>
    </div>
   </div>
   <div class="mini-row">
    <div class="mini"><span>Clock</span><b class="mono" id="tmNow">--:--:--</b><small id="tmNowSub">Live time</small></div>
    <div class="mini"><span id="tmTurkeyLabel">Turkey</span><b class="mono" id="tmTurkey">--:--:--</b><small id="tmTurkeySub"></small></div>
-   <div class="mini"><span>Oven should be</span><b id="tmOven">Off</b><small id="tmOvenSub"></small></div>
-   <div class="mini"><span>Steps done</span><b class="mono" id="tmDone">0 / 0</b><small id="tmDoneSub"></small></div>
+   <div class="mini"><span>Oven</span><b id="tmOven">Off</b><small id="tmOvenSub"></small></div>
+   <div class="mini"><span>Tasks done</span><b class="mono" id="tmDone">0 / 0</b><small id="tmDoneSub"></small></div>
    <div class="mini mini-next"><span>Next up</span><div class="next-up-list" id="tmNextUp"></div></div>
   </div>
   <div class="do-now" id="tmDoNow"></div>
@@ -329,7 +331,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 
  <div class="card">
   <h3>Upcoming tasks</h3>
-  <p class="sub" style="margin-top:-4px">Every job still to do, soonest first, with a live countdown on each tile. Tick one off and it drops out of this list.</p>
+  <p class="sub" style="margin-top:-4px">Every task still to do, soonest first. Each tile counts down to its start, then shows how long is left while it's in progress. Tick it off and it drops out of this list.</p>
   <div class="tiles" id="tmTiles"></div>
  </div>
 
@@ -339,22 +341,45 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
  </div>
 
  <div class="card">
-  <h3>Full Christmas Day run-sheet</h3>
+  <h3>Full Christmas Day run sheet</h3>
   <div class="legend"><span class="cat-turkey"><i></i>Turkey</span><span class="cat-oven"><i></i>Oven</span><span class="cat-hob"><i></i>Hob</span><span class="cat-prep"><i></i>Prep</span><span class="cat-serve"><i></i>Serve</span></div>
   <div class="tsteps" id="tmSteps"></div>
  </div>
 
  <div class="card">
-  <h3>Christmas Eve: do these the day before</h3>
+  <h3>Live service checklist</h3>
+  <p class="sub" style="margin-top:-4px">Run through this in the last few minutes before you call everyone to the table.</p>
+  <div class="list" id="tmService"></div>
+ </div>
+
+ <div class="card">
+  <h3>Christmas Eve preparation checklist</h3>
+  <div class="list" id="tmEve"></div>
+ </div>
+
+ <div class="card">
+  <h3>Safety checks</h3>
   <ul>
-   <li><strong>Gravy stock:</strong> roast the chicken wings with the onions, carrots, celery and garlic (about 45 min at 200°C / 180°C fan). Deglaze the tray with white wine, then simmer with the herbs and stock for about 2 hours. Strain, reduce, then cool and chill.</li>
-   <li><strong>Red cabbage:</strong> braise it fully (about 1 hr 40 min), then cool and chill. On the day it only needs reheating.</li>
-   <li><strong>Stuffing balls:</strong> soften the onions and let them cool. Mix and roll the balls, then chill them on a tray, covered.</li>
-   <li><strong>Cheesy leeks:</strong> cook the leeks and make the cheese sauce, then assemble in the dish without the crumb topping. Cover and chill.</li>
-   <li><strong>Herb butter</strong> and <strong>Yorkshire batter</strong> can both be made and chilled overnight. Whisk the batter again before use.</li>
-   <li>Check you have room in the fridge, a probe thermometer, foil, the roasting tins and a warm jug for the gravy.</li>
+   <li><strong>Turkey weight:</strong> the plan uses 4.1kg. Change the crown weight above to the exact weight on the label before relying on the schedule.</li>
+   <li><strong>Turkey cooking:</strong> use the temperature and time on the supplier's label or your chosen recipe. The roast block is a generous estimate, not a promise.</li>
+   <li><strong>Probe:</strong> use a clean probe thermometer in the thickest part, avoiding bone. The UK safety target is <strong>75°C at the centre</strong>. If you use an officially recognised time/temperature equivalent, follow that guidance exactly.</li>
+   <li><strong>Rest:</strong> 60 minutes, loosely tented with foil, somewhere warm and draught-free. Don't wrap it tightly or leave it somewhere cold.</li>
+   <li><strong>Raw poultry:</strong> use separate boards and utensils. Wash your hands and surfaces after handling raw turkey. Don't rinse it.</li>
+   <li><strong>Chilled food:</strong> keep it at 5°C or below where possible. Cool cooked dishes promptly and refrigerate. Reheat until piping hot throughout, and only once.</li>
+   <li><strong>Ham:</strong> it's outside this plan. Agree with whoever is cooking it when it will arrive, whether it needs reheating, and how it'll be kept hot or chilled.</li>
   </ul>
-  <div class="note">These timings are planning estimates for a ~4kg crown in one main oven, plus the hob. The roast time is about 30 min per kg, including 20 minutes at 220°C to start. Always follow Falleninch's own instructions for your crown. Only take the turkey out when a probe in the thickest part of the breast reads 70°C. Phones can pause web pages when the screen locks, so keep this page open with the screen awake, or use a kitchen timer as a backup.</div>
+ </div>
+
+ <div class="card">
+  <h3>If the turkey runs late</h3>
+  <ul>
+   <li>Don't carve before the full rest, and don't serve until it has reached a safe internal temperature.</li>
+   <li>If it needs another 15–20 minutes, keep roasting and move the 60-minute rest. The easiest way is to set a later <strong>sit-down time</strong> above: every task moves with it.</li>
+   <li>Keep prepared sides chilled until their cooking or reheating slot. Red cabbage and cheesy leeks are the easiest to hold.</li>
+   <li>Protect the final oven window for Yorkshires and crisp potatoes, but never at the expense of the turkey or stuffing being safely cooked.</li>
+   <li>If dinner has to move, tell everyone the new time rather than rushing the turkey.</li>
+  </ul>
+  <div class="note">Timings are planning estimates for one main domestic oven, normal hob space and a crown of about 4.1kg. The turkey is ready when it reaches a safe internal temperature, not when the timer runs out. Phones can pause web pages when the screen locks, so keep this page open with the screen awake, or keep a kitchen timer as a backup.</div>
  </div>
 </section>
 <div class="toasts" id="tmToasts" aria-live="assertive"></div>
@@ -408,7 +433,7 @@ function linkedShopKeys(recipeId, ingredientIndex) {
 function saveRecipeIngredients(){localStorage.setItem("xmasRecipeIngredients",JSON.stringify(recipeIngredientChecked));}
 
 const recipes = [
-{id:"turkey",name:"Roast turkey crown",style:"Classic herb butter",prep:25,cook:120,rest:45,serves:"6 adults + 4 children",ingredients:["4–4.5kg turkey crown","250g softened butter (working estimate)","Thyme and rosemary","Garlic","1 lemon","Salt and black pepper","1 onion for the roasting tin"],steps:["Bring the crown out of the fridge in good time according to food-safety guidance; pat the skin dry.","Mix butter with chopped thyme, rosemary, crushed garlic, lemon zest, salt and pepper.","Carefully loosen the breast skin and push some herb butter underneath; rub the remainder over the skin.","Roast according to the supplier's weight-specific instructions. Baste only if useful; avoid repeatedly opening the oven.","Check the thickest part with a probe thermometer and follow the supplier / food-safety guidance for safe core temperature.","Rest loosely covered for around 35 minutes, then carve (45 minutes in total); keep the resting juices for gravy."],notes:"Planning time for a ~4kg crown: about 30 min per kg (≈120 min): 20 min at 220°C (200°C fan), then 180°C (160°C fan). Follow Falleninch's guidance for your crown and take it out only when the thickest part of the breast reads 70°C on a probe. The Christmas Day timer tab is built around these timings."},
+{id:"turkey",name:"Roast turkey crown",style:"Classic herb butter",prep:45,cook:145,rest:60,serves:"6 adults + 4 children",ingredients:["About 4.1kg turkey crown","250g softened butter (working estimate)","Thyme and rosemary","Garlic","1 lemon","Salt and black pepper","1 onion for the roasting tin"],steps:["Bring the crown out of the fridge in good time according to food-safety guidance; pat the skin dry.","Mix butter with chopped thyme, rosemary, crushed garlic, lemon zest, salt and pepper.","Carefully loosen the breast skin and push some herb butter underneath; rub the remainder over the skin.","Roast according to the supplier's weight-specific instructions. Baste only if useful; avoid repeatedly opening the oven.","Probe the thickest part, away from bone, in more than one spot. Take it out at 75°C in the centre (the UK safety target); if it's below, keep cooking and recheck.","Rest loosely tented with foil for a full 60 minutes somewhere warm and draught-free; keep the resting juices for gravy. Carve only after resting."],notes:"Planning estimate for a ~4.1kg crown: a roasting block of about 35 min per kg (≈145 min) at the pack temperature, then a protected 60-minute rest. Follow Falleninch's instructions for your crown; it's ready at 75°C in the centre, not when the timer runs out. The Christmas Day timer tab is built around this."},
 {id:"potatoes",name:"Crispy roast potatoes",style:"Fallow / Ben Slater-inspired; beef dripping",prep:25,cook:75,rest:0,serves:"About 3.5kg",ingredients:["3.5kg Maris Piper potatoes","Beef dripping","Salt"],steps:["Peel and cut potatoes into even chunks.","Parboil in salted water until the edges are beginning to soften.","Drain thoroughly and allow steam to escape; rough up the edges.","Preheat a roasting tray with a generous layer of beef dripping until hot.","Carefully add potatoes, turn to coat and roast, turning occasionally, until deeply golden and crisp.","Season with salt just before serving."],notes:"Use beef dripping, not goose fat. Oven temperature and exact cooking time depend on oven space and the turkey schedule; plan around 75 minutes and adjust."},
 {id:"parsnips",name:"Buttered parsnips",style:"Adam Byatt-inspired",prep:15,cook:35,rest:0,serves:"1.5–1.75kg",ingredients:["1.5–1.75kg parsnips","About 250g butter (working estimate)","Salt"],steps:["Peel and trim parsnips; cut larger ones lengthways so pieces are similar in size.","Cook until just tender using the selected Adam Byatt method.","Finish by tossing / glazing in butter and seasoning with salt.","Keep warm briefly and serve glossy and tender."],notes:"Keep to the buttered Adam Byatt version agreed. The exact recipe quantities should be checked against the source recipe before cooking."},
 {id:"sprouts",name:"Shredded Brussels sprouts",style:"Tom Kerridge-inspired with bacon & chestnuts",prep:15,cook:15,rest:0,serves:"1.25kg",ingredients:["1.25kg Brussels sprouts","About 200g bacon lardons","225g cooked chestnuts","Butter","Rosemary","Salt and pepper"],steps:["Trim and finely shred the sprouts.","Cook the lardons until their fat renders and they begin to colour.","Add butter and shredded sprouts; cook briskly until tender but still vibrant.","Fold through chopped chestnuts and rosemary; season and serve."],notes:"The agreed version includes bacon and chestnuts. If using streaky bacon instead of lardons, chop it into small pieces."},
@@ -416,8 +441,8 @@ const recipes = [
 {id:"cabbage",name:"Braised red cabbage",style:"Marco Pierre White-inspired",prep:20,cook:100,rest:0,serves:"1 large cabbage",ingredients:["1 large red cabbage","Red wine — COOKING ONLY","White wine vinegar","Brown sugar","1 apple (working option)","Bay leaves and warming spices","Salt and pepper"],steps:["Finely shred the cabbage and prepare the apple if using.","Combine cabbage with red wine, vinegar, brown sugar, bay and warming spices.","Cover and braise gently until tender, stirring occasionally and adding a splash of liquid if needed.","Taste and balance sweet, sour and seasoning; reduce excess liquid to a glossy finish.","This is an excellent make-ahead side; cool and refrigerate promptly, then reheat thoroughly."],notes:"Keep red wine clearly labelled COOKING ONLY on the shopping list. Apple and spices are the working version to confirm against the exact recipe."},
 {id:"carrots",name:"Buttered Chantenay carrots",style:"Simple buttered side",prep:5,cook:15,rest:0,serves:"1.5kg",ingredients:["1.5kg baby Chantenay carrots","Butter","Salt","Optional parsley"],steps:["Wash and trim carrots; keep similar-sized carrots together.","Boil or steam until just tender, retaining a little bite.","Drain well and toss with butter and salt.","Serve immediately; add parsley only if wanted."],notes:"Simple, clean and not overcomplicated."},
 {id:"broccoli",name:"Purple sprouting broccoli",style:"Lightly cooked with butter & lemon",prep:8,cook:7,rest:0,serves:"1–1.2kg",ingredients:["1–1.2kg purple sprouting broccoli","Butter or olive oil","Salt","Lemon"],steps:["Trim the woody ends and rinse.","Steam or boil briefly until just tender, keeping the stems with a little bite.","Drain well and finish with butter, salt and a squeeze of lemon.","Serve immediately."],notes:"Buy purple sprouting broccoli as agreed, not generic broccoli."},
-{id:"stuffing",name:"Black pudding stuffing balls",style:"Tom Kerridge-inspired",prep:25,cook:30,rest:5,serves:"About 24–28 balls",ingredients:["750g sausage meat (Hannah's list: 2 Waitrose packs; check pack weight)","250g black pudding","3 onions","Fresh sage","About 120g breadcrumbs","1 tsp dried mixed herbs","Nutmeg and lemon zest","Olive oil, salt and pepper"],steps:["Finely chop and soften onions; cool before mixing.","Crumble black pudding and combine with sausage meat, onion, chopped sage, breadcrumbs, herbs, nutmeg and lemon zest.","Season and mix evenly; shape into 24–28 balls.","Arrange on a tray and roast until browned and cooked through.","Rest briefly before serving."],notes:"The ingredient quantities are the working recipe notes from the menu plan. Ensure the sausage meat is thoroughly cooked."},
-{id:"yorkshires",name:"Yorkshire puddings",style:"Adam Byatt recipe",prep:10,cook:25,rest:30,serves:"12–16",ingredients:["10 eggs","350g plain flour","525ml milk","5g salt","Beef dripping for tins"],steps:["Whisk eggs, flour, milk and salt into a smooth batter.","Rest the batter for around 30 minutes (or longer chilled, then bring back towards room temperature).","Heat beef dripping in the tin until very hot.","Pour batter into the hot fat and bake without opening the oven until well risen and deeply golden.","Serve immediately."],notes:"Working quantities previously agreed. A 30-minute batter rest is included in prep/rest timing."},
+{id:"stuffing",name:"Black pudding stuffing balls",style:"Tom Kerridge-inspired",prep:25,cook:20,rest:5,serves:"About 24–28 balls",ingredients:["750g sausage meat (Hannah's list: 2 Waitrose packs; check pack weight)","250g black pudding","3 onions","Fresh sage","About 120g breadcrumbs","1 tsp dried mixed herbs","Nutmeg and lemon zest","Olive oil, salt and pepper"],steps:["Finely chop and soften onions; cool before mixing.","Crumble black pudding and combine with sausage meat, onion, chopped sage, breadcrumbs, herbs, nutmeg and lemon zest.","Season and mix evenly; shape into 24–28 balls.","Arrange on a tray and roast until browned and cooked through.","Rest briefly before serving."],notes:"The ingredient quantities are the working recipe notes from the menu plan. Ensure the sausage meat is thoroughly cooked."},
+{id:"yorkshires",name:"Yorkshire puddings",style:"Adam Byatt recipe",prep:10,cook:20,rest:30,serves:"12–16",ingredients:["10 eggs","350g plain flour","525ml milk","5g salt","Beef dripping for tins"],steps:["Whisk eggs, flour, milk and salt into a smooth batter.","Rest the batter for around 30 minutes (or longer chilled, then bring back towards room temperature).","Heat beef dripping in the tin until very hot.","Pour batter into the hot fat and bake without opening the oven until well risen and deeply golden.","Serve immediately."],notes:"Working quantities previously agreed. A 30-minute batter rest is included in prep/rest timing."},
 {id:"gravy",name:"Chicken-wing & turkey gravy",style:"Roasted wing stock with plenty of white wine",prep:35,cook:150,rest:0,serves:"About 1.5–2L finished gravy",ingredients:["1.5–2kg chicken wings","White wine — COOKING ONLY (allow 2 bottles as a working shop quantity)","2 onions, 2 carrots and 2 celery sticks","Garlic, thyme, rosemary and bay","Chicken stock / water as needed","Turkey roasting juices","Butter and flour to thicken","Red wine — COOKING ONLY, optional splash for depth"],steps:["Roast chicken wings with roughly chopped onions, carrots, celery and garlic until deeply browned.","Transfer to a large pot; deglaze the roasting tray with generous white wine, scraping up the caramelised fond.","Add the wine and tray juices to the pot with herbs; add stock / water to cover and simmer gently to extract flavour.","Strain and reduce to a concentrated stock. This stage can be done the day before and chilled promptly.","On Christmas Day, make a roux with butter and flour or thicken to preference; whisk in hot stock.","Finish with the turkey roasting juices, taste and adjust seasoning. Keep hot and serve."],notes:"Chicken wings are specifically allocated to the gravy stock. The 2-bottle white-wine allowance is a shopping estimate; use to taste and reduce well."}
 ];
 const wines=[
@@ -449,7 +474,7 @@ let timelineTasks=[
 {id:"batter",name:"Mix and rest Yorkshire pudding batter",detail:"Mix earlier; rest around 30 minutes",duration:30,finishBefore:75,kind:"prep",done:false},
 {id:"gravyfinish",name:"Finish gravy with turkey juices",detail:"Thicken, season and keep hot",duration:20,finishBefore:5,kind:"cook",done:false}
 ];
-let timelineState=JSON.parse(localStorage.getItem("xmasTimeline")||"null")||timelineTasks;
+let timelineState=JSON.parse(localStorage.getItem("xmasTimeline2")||"null")||timelineTasks;
 function saveShop(){localStorage.setItem("xmasShopChecked",JSON.stringify(checked));}
 function showTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="timings")renderTimeline();window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
@@ -519,67 +544,74 @@ function renderTimeline(){
  document.querySelectorAll("[data-duration]").forEach(el=>el.addEventListener("change",e=>{timelineState[+e.target.dataset.duration].duration=Math.max(5,+e.target.value||5);saveTimeline();renderTimeline();}));
  document.querySelectorAll("[data-offset]").forEach(el=>el.addEventListener("change",e=>{timelineState[+e.target.dataset.offset].finishBefore=Math.max(0,+e.target.value||0);saveTimeline();renderTimeline();}));
 }
-function saveTimeline(){localStorage.setItem("xmasTimeline",JSON.stringify(timelineState));}
-function resetTimeline(){timelineState=timelineTasks.map(t=>({...t}));saveTimeline();document.getElementById("mealTime").value="15:00";renderTimeline();}
+function saveTimeline(){localStorage.setItem("xmasTimeline2",JSON.stringify(timelineState));}
+function resetTimeline(){timelineTasks=tlDefaultsFromRunSheet();timelineState=timelineTasks.map(t=>({...t}));saveTimeline();renderTimeline();}
 document.getElementById("mealTime").addEventListener("input",renderTimeline);
 document.getElementById("mealDate").addEventListener("change",renderTimeline);
 // ================= Christmas Day timer =================
-const TM_KEY="xmasDayTimer";
-const tmDefaults={date:"2026-12-25",time:"15:00",weight:4,perKg:30,rest:45,warn:"10,5,1",done:{}};
+// Built from "The Kitchen Run Sheet". Each task is stored as minutes before sit-down ("at") plus a
+// duration in minutes, so changing the sit-down time moves the whole plan.
+const TM_KEY="xmasDayTimer2";
+const tmDefaults={date:"2026-12-25",time:"15:00",weight:4.1,perKg:35,rest:60,warn:"10,5,1",done:{},eve:{},svc:{}};
 let tm=Object.assign({},tmDefaults,JSON.parse(localStorage.getItem(TM_KEY)||"{}"));
-if(!tm.done||typeof tm.done!=="object")tm.done={};
+["done","eve","svc"].forEach(k=>{if(!tm[k]||typeof tm[k]!=="object")tm[k]={};});
 function tmSave(){localStorage.setItem(TM_KEY,JSON.stringify(tm));}
-// C = turkey roast minutes, R = rest + carve minutes; "at" values are minutes before sitting down.
+// The turkey comes out (rest + 30) minutes before sit-down: the rest, then 15 min carving and 15 min final assembly.
+// It goes in one roast block (weight x minutes per kg) before that.
 function tmPlan(){
- const C=Math.max(60,Math.round((+tm.weight||4)*(+tm.perKg||30)/5)*5);
- const R=Math.max(20,+tm.rest||45);
- return {C,R,inAt:C+R,outAt:R};
+ const C=Math.max(60,Math.round((+tm.weight||4.1)*(+tm.perKg||35)/5)*5);
+ const rest=Math.max(30,+tm.rest||60),outAt=rest+30;
+ return {C,rest,outAt,inAt:outAt+C};
 }
+const S=(id,cat,at,dur,title,detail)=>({id,cat,at:typeof at==="function"?at:()=>at,dur:typeof dur==="function"?dur:()=>dur,title,detail});
 const tmStepDefs=[
- {id:"t-fridge",cat:"turkey",at:p=>p.inAt+60,title:"Take the turkey crown out of the fridge",detail:"Unwrap it, pat the skin dry and leave it loosely covered at room temperature for about an hour (check the supplier's guidance)."},
- {id:"t-butter",cat:"prep",at:p=>p.inAt+40,title:"Make the herb butter",detail:"About 250g soft butter with chopped thyme and rosemary, crushed garlic, lemon zest, salt and pepper. Skip this if you made it yesterday."},
- {id:"oven-pre",cat:"oven",at:p=>p.inAt+25,title:"Preheat the oven to 220°C (200°C fan)",detail:"Put the turkey shelf low to middle, and leave the top shelf free for the potatoes."},
- {id:"t-dress",cat:"turkey",at:p=>p.inAt+15,title:"Butter and season the turkey",detail:"Loosen the breast skin and push herb butter underneath, then rub the rest over the skin. Sit the crown on a halved onion and lemon in the roasting tin."},
- {id:"t-in",cat:"turkey",at:p=>p.inAt,title:"TURKEY IN at 220°C (200°C fan)",detail:p=>`High heat for the first 20 minutes. Planned total roast: ${p.C} min (${tm.weight}kg × ${tm.perKg} min/kg).`},
- {id:"oven-down",cat:"oven",at:p=>p.inAt-20,title:"Turn the oven down to 180°C (160°C fan)",detail:"The turkey keeps roasting. Open the door as little as possible."},
- {id:"batter",cat:"prep",at:()=>150,title:"Mix the Yorkshire pudding batter (if not made yesterday)",detail:"Whisk 10 eggs, 350g plain flour, 525ml milk and 5g salt until smooth. Leave it to rest for at least 30 minutes."},
- {id:"veg-prep",cat:"prep",at:()=>140,title:"Peel and prep all the vegetables",detail:"Potatoes into even chunks, halve big parsnips, trim the carrots, finely shred the sprouts and trim the broccoli. Keep them in cold water or the fridge."},
- {id:"pot-water",cat:"hob",at:()=>110,title:"Big pan of salted water on for the potatoes",detail:"Bring it to the boil."},
- {id:"pot-boil",cat:"hob",at:()=>100,title:"Parboil the potatoes for 8–10 minutes",detail:"Cook until the edges are just starting to soften."},
- {id:"fridge-out",cat:"prep",at:()=>95,title:"Take the made-ahead dishes out of the fridge",detail:"Leeks, stuffing balls, red cabbage, gravy stock and the batter, so the chill comes off."},
- {id:"pot-drain",cat:"oven",at:()=>90,title:"Drain the potatoes; dripping tray into the oven",detail:"Leave the potatoes to steam-dry for 10 minutes and rough up the edges. Put a generous layer of beef dripping in a tray on the top shelf to heat."},
- {id:"pot-in",cat:"oven",at:()=>80,title:"Potatoes into the hot dripping (top shelf)",detail:"Turn them to coat. They roast at 180°C alongside the turkey, then finish at 220°C."},
- {id:"probe",cat:"turkey",at:p=>p.outAt+15,title:"First probe check on the turkey",detail:"Probe the thickest part of the breast. You're aiming for 70°C. If it's already there, take it out now and give it a longer rest."},
- {id:"t-out",cat:"turkey",at:p=>p.outAt,title:"TURKEY OUT to rest, then oven up to 220°C (200°C fan)",detail:"Only once the probe reads 70°C. Cover loosely with foil. Pour the tin juices into a jug for the gravy, and turn the potatoes."},
- {id:"stuff-in",cat:"oven",at:()=>40,title:"Stuffing balls and cheesy leeks into the oven",detail:"Scatter the Parmesan and breadcrumbs over the leeks first. Stuffing takes about 30 minutes; leeks about 35, until bubbling."},
- {id:"gravy-heat",cat:"hob",at:()=>40,title:"Gravy stock on the hob to heat",detail:"Bring the strained chicken-wing stock up to a simmer."},
- {id:"parsnips",cat:"hob",at:()=>35,title:"Parsnips on",detail:"Simmer in salted water for 8–10 minutes, then drain and glaze in a wide pan with plenty of butter until golden and glossy."},
- {id:"yorks-tin",cat:"oven",at:()=>32,title:"Dripping into the Yorkshire tin, top shelf",detail:"Heat until smoking hot (about 10 minutes). Move the potatoes lower if you need the room, and turn them again."},
- {id:"cabbage",cat:"hob",at:()=>30,title:"Red cabbage on to reheat gently",detail:"Lid on, stirring now and then. Reheat until piping hot."},
- {id:"gravy-roux",cat:"hob",at:()=>30,title:"Make the gravy roux and whisk in the hot stock",detail:"Use butter and flour. Simmer and whisk until it's as thick as you like."},
- {id:"yorks-in",cat:"oven",at:()=>22,title:"Batter into the hot fat. Don't open the oven!",detail:"Whisk the batter, pour it in quickly and close the door. Leave it for 20 minutes."},
- {id:"carrots",cat:"hob",at:()=>20,title:"Carrots on",detail:"Boil the Chantenays in salted water for 12–15 minutes, until just tender."},
- {id:"lardons",cat:"hob",at:()=>15,title:"Lardons into the pan; turkey juices into the gravy",detail:"Render the lardons until they colour. Skim the fat off the resting juices and stir them into the gravy."},
- {id:"sprouts",cat:"hob",at:()=>12,title:"Shredded sprouts in with the lardons",detail:"Add a knob of butter and cook briskly for 6–8 minutes, so they're tender but still green."},
- {id:"carve",cat:"turkey",at:()=>10,title:"Carve the turkey; stuffing balls out",detail:"Carve onto a warm platter and cover. Keep the stuffing warm."},
- {id:"broccoli",cat:"hob",at:()=>9,title:"Broccoli into the steamer",detail:"Steam the purple sprouting broccoli for 6–7 minutes."},
- {id:"finish",cat:"serve",at:()=>5,title:"Finish the sides",detail:"Drain and butter the carrots. Fold the chestnuts and rosemary through the sprouts. Take the leeks out, and the potatoes out and salt them."},
- {id:"final",cat:"serve",at:()=>2,title:"Yorkshires out, gravy into the jug, plate up",detail:"Finish the broccoli with butter, salt and lemon. Pour the gravy into a warm jug."},
- {id:"serve",cat:"serve",at:()=>0,title:"🎄 DINNER IS SERVED",detail:"Sit down and enjoy it."}
+ S("setup","prep",420,30,"Kitchen set-up","Clear the worktops. Check serving dishes, foil, probe thermometer, roasting trays, pans and carving equipment. Take stock of everything prepared yesterday."),
+ S("t-check","turkey",390,20,"Turkey check","Check the weight, the packaging instructions and whether it's brined. Remove the packaging and pat the skin dry. Keep the raw turkey chilled. If the label weight isn't 4.1kg, change the crown weight setting."),
+ S("t-season","turkey",370,25,"Turkey seasoning and set-up","Season and prepare the crown, and set up the roasting tin and any aromatics. Don't rinse raw poultry, and if it's brined don't add much extra salt. Use separate boards and utensils, then wash hands and surfaces. Keep it chilled until it goes in."),
+ S("oven-pre","oven",p=>p.inAt+15,15,"Preheat the oven for the turkey","Preheat to the exact temperature on the turkey pack or recipe."),
+ S("t-in","turkey",p=>p.inAt,p=>p.C,"TURKEY IN: roasting block",p=>`Breast side up, at the pack or recipe temperature. The planned block is ${p.C} min (${tm.weight}kg × ${tm.perKg} min/kg), a provisional estimate. Baste only if the recipe says to. Use the probe near the end; don't rely on elapsed time.`),
+ S("batter","prep",270,30,"Yorkshire pudding batter","Make the Adam Byatt-style batter (skip if you made it on Christmas Eve). Cover and refrigerate until it's time to cook."),
+ S("veg-prep","prep",240,30,"Vegetable preparation","Trim and shred the sprouts, trim and wash the purple sprouting broccoli, peel the carrots and prepare the parsnips. Store covered and chilled. Skip anything done on Christmas Eve."),
+ S("stuffing-prep","prep",210,30,"Stuffing balls","Make the Tom Kerridge black pudding mixture if it isn't already made. Shape into even balls, cover and keep in the fridge."),
+ S("leeks-prep","prep",180,30,"Cheesy leeks","Prepare or finish the leeks and cheese sauce. If they're already cooked, keep them in the fridge for reheating later."),
+ S("gravy-mise","prep",180,30,"Gravy mise en place","Set out the prepared gravy base, stock, sieve, jug and fat separator. Check the seasoning and consistency."),
+ S("parsnip-prep","prep",150,20,"Parsnip preparation","Peel, trim and shape the parsnips evenly for Adam Byatt's method. Portion the butter and have the heavy pan ready."),
+ S("carrot-prep","prep",150,30,"Carrot preparation","Cut the carrots evenly. If you do them early, keep them in cold water in the fridge, and drain before cooking."),
+ S("pot-parboil","hob",135,40,"Peel, parboil and dry the potatoes","Not a separate line on the run sheet, but needed so the potatoes are ready when the turkey comes out. Peel the Maris Pipers into even, generous pieces. Parboil in well-salted water until the outsides soften. Drain, let the steam escape, rough up the edges and leave them to dry well."),
+ S("serve-station","prep",120,15,"Serving station","Warm the serving dishes if safe. Set out the carving board, sharp knife, gravy boat and serving spoons. Confirm the ham's arrival and serving plan."),
+ S("t-probe","turkey",p=>p.outAt+15,15,"Turkey temperature decision","Probe the thickest part, away from bone, in more than one spot. At 75°C in the centre, take it out. If not, keep cooking, recheck at short intervals and move the sit-down time back. Note the actual removal time."),
+ S("t-rest","turkey",p=>p.outAt,p=>p.rest,"TURKEY OUT: protected rest",p=>`Loosely tent with foil somewhere warm and draught-free for the full ${p.rest} minutes. Don't wrap it tightly. Keep the resting juices for the gravy. If it came out late, move the rest and the sit-down time rather than cutting it short.`),
+ S("potatoes","oven",p=>p.outAt,p=>p.outAt-15,"Roast potatoes","Once the turkey is out, raise the oven to the potato temperature. Heat the beef dripping in a sturdy tray, add the dried potatoes carefully and turn to coat. Don't overcrowd; use two trays if needed. Turn only once the underside has coloured, and roast until deeply golden and crisp."),
+ S("stuffing","oven",80,20,"Bake the stuffing balls","On a separate lined tray at the recipe temperature, for about 15–20 minutes as a starting estimate. Check the centre is fully cooked and piping hot."),
+ S("parsnips","hob",75,30,"Parsnips","Butter in a heavy pan over a controlled heat. Cook them Adam Byatt's way without burning the butter, until a knife goes in easily. Season, finish with the pan butter and keep warm."),
+ S("cabbage","hob",60,20,"Reheat the red cabbage","Gently on the hob, stirring regularly, until piping hot throughout. Loosen with a splash of water or stock if needed. Taste and adjust the sweet/sour balance."),
+ S("leeks","hob",50,20,"Reheat the cheesy leeks","Gently, stirring as needed, until piping hot throughout. Don't let the cheese sauce scorch."),
+ S("gravy","hob",45,20,"Finish the gravy","Pour the excess fat off the roasting tin, keeping the browned juices. Deglaze with stock or water and scrape up the sticky bits. Strain into the gravy base and simmer. Add the resting juices, check the seasoning and keep hot."),
+ S("carrots","hob",40,20,"Carrots","Boil in salted water until just tender. Drain well and toss with butter, salt and pepper. Keep covered briefly."),
+ S("sprouts","hob",35,15,"Brussels sprouts","Cook the shredded sprouts quickly in a wide, hot pan, following the Tom Kerridge recipe. Keep them moving and stop while they still have some texture. Season and finish."),
+ S("broccoli","hob",30,12,"Purple sprouting broccoli","Steam or boil briefly until just tender and still bright. Drain thoroughly and finish with butter, salt and pepper."),
+ S("carve","turkey",30,15,"Carve the turkey","Only after the full rest. Carve across the grain onto a warm platter, and spoon over a little hot gravy if you like."),
+ S("yorkshires","oven",25,20,"Yorkshire puddings","Raise the oven to the Yorkshire temperature if needed. Heat the fat in the tin until very hot, pour in the batter quickly and bake without opening the door until risen, crisp and golden."),
+ S("assembly","serve",15,10,"Final assembly","Check the ham is ready. Move the sides into warm serving dishes, check every hot dish is piping hot, and take the gravy to the table."),
+ S("final-check","serve",5,5,"Final 5-minute check","Yorkshires out, potatoes crisp, vegetables seasoned, turkey and ham on the table. Call everyone to dinner."),
+ S("serve","serve",0,0,"🎄 SERVE CHRISTMAS DINNER","A calm kitchen and a properly rested turkey. Enjoy it!")
 ];
+const tmEveItems=["Braised red cabbage fully cooked, cooled promptly, covered and refrigerated.","Gravy stock/base prepared, strained, cooled promptly and refrigerated. Leave the final turkey juices for Christmas Day.","Yorkshire pudding batter made, covered and refrigerated (up to 24 hours if the recipe allows).","Stuffing mixture made, shaped into balls, covered and refrigerated.","Cheesy leeks prepared fully or to the agreed make-ahead stage, cooled and refrigerated.","Sprouts trimmed and shredded; broccoli trimmed and washed; stored covered and chilled.","Carrots and parsnips peeled/prepared if appropriate, and stored safely in the fridge.","Potatoes peeled/cut only if your method allows it: keep them under cold water in the fridge, then drain and dry thoroughly before roasting.","Serving platters, gravy boat, carving knife, probe thermometer, foil and oven trays set out.","Ham cooking/arrival time confirmed with the person responsible."];
+const tmSvcItems=[["Turkey safely cooked and full rest completed","Probe temperature and actual removal/rest times noted."],["Turkey carved","Carve just before service."],["Ham ready and safely held","Confirm with the person cooking it."],["Roast potatoes crisp and hot","Don't cover tightly."],["Parsnips hot and tender","Butter not burnt."],["Carrots buttered and seasoned","Just tender."],["Brussels sprouts cooked and seasoned","Freshly finished."],["Purple sprouting broccoli ready","Bright and just tender."],["Cheesy leeks piping hot","Stirred and heated through."],["Red cabbage piping hot","Taste and adjust."],["Stuffing balls cooked through","Check the centre."],["Yorkshire puddings risen and crisp","Serve immediately."],["Gravy hot and finished","Turkey juices added."],["All serving dishes and utensils ready","Table service coordinated."]];
 const catNames={turkey:"Turkey",oven:"Oven",hob:"Hob",prep:"Prep",serve:"Serve"};
-let tmSim=null,tmPrev={},tmAudio=null,tmWake=null,tmSig="";
+let tmSim=null,tmPrev={},tmPrevEnd={},tmAudio=null,tmWake=null,tmSig="";
 const $=id=>document.getElementById(id);
 function tmNow(){return tmSim?tmSim.start+(Date.now()-tmSim.real)*tmSim.speed:Date.now();}
 function tmMeal(){const d=new Date(`${tm.date||tmDefaults.date}T${tm.time||tmDefaults.time}`);return isNaN(d)?new Date(`${tmDefaults.date}T${tmDefaults.time}`).getTime():d.getTime();}
 function tmSchedule(){
  const p=tmPlan(),meal=tmMeal();
- return tmStepDefs.map(s=>{const at=s.at(p);return {...s,at,time:meal-at*60000,detailText:typeof s.detail==="function"?s.detail(p):s.detail};})
-  .sort((a,b)=>a.time-b.time);
+ return tmStepDefs.map(s=>{const at=s.at(p),dur=s.dur(p),time=meal-at*60000;return {...s,at,dur,time,end:time+dur*60000,detailText:typeof s.detail==="function"?s.detail(p):s.detail};})
+  .sort((a,b)=>a.time-b.time||a.end-b.end);
 }
 function tmLeads(){return [...new Set(String(tm.warn||"").split(/[ ,;]+/).map(Number).filter(n=>n>0&&n<=120))].sort((a,b)=>b-a);}
 function clock(ms){const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
 function clockSec(ms){const d=new Date(ms);return clock(ms)+":"+String(d.getSeconds()).padStart(2,"0");}
+function span(s){return s.dur>0?`${clock(s.time)}–${clock(s.end)}`:clock(s.time);}
 function dur(ms,short){
  ms=Math.max(0,ms);const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
  const pad=n=>String(n).padStart(2,"0");
@@ -587,25 +619,38 @@ function dur(ms,short){
  if(short&&h===0)return `${pad(m)}:${pad(sec)}`;
  return `${pad(h)}:${pad(m)}:${pad(sec)}`;
 }
-function relText(ms){const m=Math.round(ms/60000);if(Math.abs(m)<1)return "now";if(m>0)return m>=60?`in ${Math.floor(m/60)}h ${m%60}m`:`in ${m} min`;return -m>=60?`${Math.floor(-m/60)}h ${-m%60}m ago`:`${-m} min ago`;}
+// todo -> soon (inside the warning window) -> active (between start and finish) -> overdue (past finish, not ticked)
+function tmStatus(s,now,warnWindow){
+ if(tm.done[s.id])return "done";
+ if(now<s.time)return s.time-now<=warnWindow?"soon":"todo";
+ if(now<Math.max(s.end,s.time+60000))return "active";
+ return "overdue";
+}
+function tmCountText(s,now,st){
+ if(st==="done")return ["Done","✓"];
+ if(st==="todo"||st==="soon")return ["Starts in",dur(s.time-now)];
+ if(st==="active")return s.dur>0?["In progress · ends in",dur(s.end-now)]:["Now","NOW"];
+ return ["Overdue by","+"+dur(now-s.end)];
+}
 function tmFillInputs(){$("tmDate").value=tm.date;$("tmTime").value=tm.time;$("tmWeight").value=tm.weight;$("tmPerKg").value=tm.perKg;$("tmRest").value=tm.rest;$("tmWarn").value=tm.warn;}
-function tmSyncTimeline(){const mt=$("mealTime"),md=$("mealDate");if(mt.value!==tm.time){mt.value=tm.time;}if(md.value!==tm.date){md.value=tm.date;}renderTimeline();}
+function tmSyncTimeline(){$("mealTime").value=tm.time;$("mealDate").value=tm.date;renderTimeline();}
+function tmChanged(){tmSave();tmPrev={};tmPrevEnd={};tmSig="";}
 function tmOnInput(){
  tm.date=$("tmDate").value||tmDefaults.date;tm.time=$("tmTime").value||tmDefaults.time;
- tm.weight=Math.min(8,Math.max(1.5,+$("tmWeight").value||4));tm.perKg=Math.min(50,Math.max(20,+$("tmPerKg").value||30));
- tm.rest=Math.min(90,Math.max(20,+$("tmRest").value||45));tm.warn=$("tmWarn").value;
- tmSave();tmPrev={};tmSig="";tmSyncTimeline();tmTick();
+ tm.weight=Math.min(8,Math.max(1.5,+$("tmWeight").value||4.1));tm.perKg=Math.min(60,Math.max(20,+$("tmPerKg").value||35));
+ tm.rest=Math.min(90,Math.max(30,+$("tmRest").value||60));tm.warn=$("tmWarn").value;
+ tmChanged();tmSyncTimeline();tmTick();
 }
 ["tmDate","tmTime","tmWeight","tmPerKg","tmRest","tmWarn"].forEach(id=>$(id).addEventListener("change",tmOnInput));
 $("tmTime").addEventListener("input",tmOnInput);
-// Keep the older "Cooking timeline" tab's meal time in step with the timer.
-$("mealTime").addEventListener("input",()=>{if($("mealTime").value){tm.time=$("mealTime").value;tmSave();tmFillInputs();tmPrev={};tmSig="";tmTick();}});
-$("mealDate").addEventListener("change",()=>{if($("mealDate").value){tm.date=$("mealDate").value;tmSave();tmFillInputs();tmPrev={};tmSig="";tmTick();}});
+// Keep the "Cooking timeline" tab's meal time in step with the timer.
+$("mealTime").addEventListener("input",()=>{if($("mealTime").value){tm.time=$("mealTime").value;tmChanged();tmFillInputs();tmTick();}});
+$("mealDate").addEventListener("change",()=>{if($("mealDate").value){tm.date=$("mealDate").value;tmChanged();tmFillInputs();tmTick();}});
 
 // ---- sound, vibration, notifications, wake lock ----
 function tmBeep(kind){
  if(!tmAudio)return;
- const pattern=kind==="due"?[[880,.35],[660,.35],[880,.35],[660,.6]]:kind==="test"?[[660,.15],[880,.2]]:[[740,.18],[740,.18]];
+ const pattern=kind==="start"?[[880,.35],[660,.35],[880,.35],[660,.6]]:kind==="finish"?[[660,.3],[520,.3],[440,.6]]:kind==="test"?[[660,.15],[880,.2]]:[[740,.18],[740,.18]];
  let t=tmAudio.currentTime+.02;
  pattern.forEach(([f,d])=>{const o=tmAudio.createOscillator(),g=tmAudio.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(tmAudio.destination);o.start(t);o.stop(t+d+.05);t+=d+.1;});
 }
@@ -617,122 +662,142 @@ $("tmAlerts").addEventListener("click",async()=>{
  try{if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission();}catch(e){}
  $("tmAlerts").textContent=tmWake?"🔔 Sound on · screen kept awake":"🔔 Sound on";
 });
-function tmToast(step,lead){
- const box=$("tmToasts"),due=lead===0,el=document.createElement("div");
- el.className="toast"+(due?" due":"");el.dataset.step=step.id;
+function tmToast(step,kind,lead){
+ const box=$("tmToasts"),loud=kind!=="warn",el=document.createElement("div");
+ el.className="toast"+(loud?" due":"");el.dataset.step=step.id;
  box.querySelectorAll(`[data-step="${step.id}"]`).forEach(t=>t.remove());
- el.innerHTML=`<small>${due?"DO THIS NOW":`In ${lead} minute${lead>1?"s":""}`} · ${clock(step.time)}</small><b>${step.title}</b><div class="toast-actions">${due?`<button data-toast-done="${step.id}">Mark done</button>`:""}<button class="secondary" data-toast-close>Dismiss</button></div>`;
+ const head=kind==="start"?`START NOW · ${span(step)}`:kind==="finish"?`SHOULD BE FINISHED · ${clock(step.end)}`:`Starts in ${lead} minute${lead>1?"s":""} · ${clock(step.time)}`;
+ el.innerHTML=`<small>${head}</small><b>${step.title}</b><div class="toast-actions">${loud?`<button data-toast-done="${step.id}">Mark done</button>`:""}<button class="secondary" data-toast-close>Dismiss</button></div>`;
  box.prepend(el);while(box.children.length>4)box.lastChild.remove();
- if(!due)setTimeout(()=>el.remove(),60000);
- tmBeep(due?"due":"warn");
- try{if(navigator.vibrate)navigator.vibrate(due?[400,150,400,150,400]:[200,100,200]);}catch(e){}
- try{if(document.visibilityState!=="visible"&&"Notification" in window&&Notification.permission==="granted")new Notification(due?`Now: ${step.title}`:`In ${lead} min: ${step.title}`,{body:step.detailText,tag:step.id+lead});}catch(e){}
+ if(!loud)setTimeout(()=>el.remove(),60000);
+ tmBeep(kind);
+ try{if(navigator.vibrate)navigator.vibrate(loud?[400,150,400,150,400]:[200,100,200]);}catch(e){}
+ try{if(document.visibilityState!=="visible"&&"Notification" in window&&Notification.permission==="granted")new Notification(`${head}: ${step.title}`,{body:step.detailText,tag:step.id+kind+(lead||"")});}catch(e){}
 }
+function tmToggle(id,val){if(val){tm.done[id]=true;document.querySelectorAll(`#tmToasts [data-step="${id}"]`).forEach(t=>t.remove());}else delete tm.done[id];tmSave();tmSig="";tmTick();}
 $("tmToasts").addEventListener("click",e=>{
  const d=e.target.closest("[data-toast-done]");if(d){tmToggle(d.dataset.toastDone,true);return;}
- if(d||e.target.closest("[data-toast-close]"))e.target.closest(".toast").remove();
+ if(e.target.closest("[data-toast-close]"))e.target.closest(".toast").remove();
 });
-function tmToggle(id,val){if(val){tm.done[id]=true;document.querySelectorAll(`#tmToasts [data-step="${id}"]`).forEach(t=>t.remove());}else delete tm.done[id];tmSave();tmSig="";tmTick();}
 $("tmSteps").addEventListener("change",e=>{const b=e.target.closest("[data-tm-done]");if(b)tmToggle(b.dataset.tmDone,b.checked);});
 $("tmTiles").addEventListener("click",e=>{const b=e.target.closest("[data-tm-done]");if(b)tmToggle(b.dataset.tmDone,true);});
 $("tmDoNow").addEventListener("click",e=>{const b=e.target.closest("[data-tm-done]");if(b)tmToggle(b.dataset.tmDone,true);});
-$("tmResetTicks").addEventListener("click",()=>{if(confirm("Clear all ticks on the Christmas Day timer?")){tm.done={};tmSave();tmSig="";tmTick();}});
+$("tmResetTicks").addEventListener("click",()=>{if(confirm("Clear all ticks on the Christmas Day timer and its checklists?")){tm.done={};tm.eve={};tm.svc={};tmSave();tmSig="";tmRenderChecklists();tmTick();}});
 $("tmRehearse").addEventListener("click",()=>{
  if(tmSim){tmSim=null;$("tmRehearse").textContent="▶ Rehearse the day";}
  else{const first=tmSchedule()[0];tmSim={start:first.time-((tmLeads()[0]||5)+1)*60000,real:Date.now(),speed:+$("tmSpeed").value||60};$("tmRehearse").textContent="■ Stop rehearsal";}
- tmPrev={};tmSig="";tmTick();
+ tmPrev={};tmPrevEnd={};tmSig="";tmTick();
 });
 $("tmSpeed").addEventListener("change",()=>{if(tmSim){const now=tmNow();tmSim={start:now,real:Date.now(),speed:+$("tmSpeed").value||60};}});
+// ---- Christmas Eve and live service checklists ----
+function tmRenderChecklists(){
+ $("tmEve").innerHTML=tmEveItems.map((t,i)=>`<label class="shop-row ${tm.eve[i]?"done":""}" style="grid-template-columns:24px 1fr"><input type="checkbox" data-eve="${i}" ${tm.eve[i]?"checked":""}><span class="item-name">${t}</span></label>`).join("");
+ $("tmService").innerHTML=tmSvcItems.map(([t,n],i)=>`<label class="shop-row ${tm.svc[i]?"done":""}" style="grid-template-columns:24px minmax(0,1fr) minmax(0,1fr)"><input type="checkbox" data-svc="${i}" ${tm.svc[i]?"checked":""}><strong class="item-name">${t}</strong><span class="sub">${n}</span></label>`).join("");
+}
+$("tmEve").addEventListener("change",e=>{const i=e.target.dataset.eve;if(i!==undefined){if(e.target.checked)tm.eve[i]=true;else delete tm.eve[i];tmSave();tmRenderChecklists();}});
+$("tmService").addEventListener("change",e=>{const i=e.target.dataset.svc;if(i!==undefined){if(e.target.checked)tm.svc[i]=true;else delete tm.svc[i];tmSave();tmRenderChecklists();}});
 
 function tmOven(now,p,meal){
  const at=(meal-now)/60000; // minutes before sitting down
- if(at>p.inAt+25)return ["Off","Preheat at "+clock(meal-(p.inAt+25)*60000)];
- if(at>p.inAt)return ["220°C","200°C fan · preheating"];
- if(at>p.inAt-20)return ["220°C","200°C fan · turkey searing"];
- if(at>p.outAt)return ["180°C","160°C fan · turkey roasting"];
- if(at>2)return ["220°C","200°C fan · potatoes, sides, Yorkshires"];
- if(at>-15)return ["Off","Switch off once everything's out"];
+ if(at>p.inAt+15)return ["Off","Preheat for the turkey at "+clock(meal-(p.inAt+15)*60000)];
+ if(at>p.inAt)return ["Preheating","to the turkey pack temperature"];
+ if(at>p.outAt)return ["Turkey","pack temperature · open the door as little as possible"];
+ if(at>25)return ["Potatoes","raised to the potato temperature · stuffing in at "+clock(meal-80*60000)];
+ if(at>5)return ["Yorkshires","hotter if the recipe needs it · don't open the door"];
+ if(at>-15)return ["Off","once everything is out"];
  return ["Off",""];
 }
 function nextUpHTML(items,now){
  if(!items.length)return `<div class="next-up-item"><span class="nu-title">Nothing left to start. Enjoy dinner!</span></div>`;
- return items.map(x=>`<div class="next-up-item"><div class="nu-title">${x.title}<span class="nu-at">Starts at ${clock(x.time)}</span></div><div class="nu-count mono">${dur(x.time-now)}</div></div>`).join("");
+ return items.map(x=>`<div class="next-up-item"><div class="nu-title">${x.title}<span class="nu-at">Starts at ${clock(x.time)}${x.dur?` · ${x.dur} min`:""}</span></div><div class="nu-count mono">${dur(x.time-now)}</div></div>`).join("");
 }
 // "Next up" for the Cooking timeline tab: the next 2 unticked tasks by start time.
 function tlNextUpTick(now){
  const meal=tmMeal();
- const items=timelineState.filter(t=>!t.done).map(t=>({title:t.name,time:meal-(t.finishBefore+t.duration)*60000})).filter(x=>x.time>now).sort((a,b)=>a.time-b.time).slice(0,2);
+ const items=timelineState.filter(t=>!t.done).map(t=>({title:t.name,dur:t.duration,time:meal-(t.finishBefore+t.duration)*60000})).filter(x=>x.time>now).sort((a,b)=>a.time-b.time).slice(0,2);
  $("tlNextUp").innerHTML=nextUpHTML(items,now);
 }
 function tmTick(){
  const now=tmNow(),meal=tmMeal(),p=tmPlan(),sched=tmSchedule(),leads=tmLeads(),warnWindow=(leads[0]||5)*60000;
  // ---- warnings and alerts: fire when a threshold is crossed between two ticks ----
  sched.forEach(s=>{
-  const rem=s.time-now,prev=tmPrev[s.id];
+  const rem=s.time-now,remEnd=s.end-now,prev=tmPrev[s.id],prevEnd=tmPrevEnd[s.id];
   if(prev!==undefined&&!tm.done[s.id]){
-   if(prev>0&&rem<=0)tmToast(s,0);
-   else{const L=leads.find(L=>prev>L*60000&&rem<=L*60000);if(L)tmToast(s,L);}
+   if(prev>0&&rem<=0)tmToast(s,"start");
+   else{const L=leads.find(L=>prev>L*60000&&rem<=L*60000);if(L)tmToast(s,"warn",L);}
+   if(s.dur>0&&prevEnd>0&&remEnd<=0)tmToast(s,"finish");
   }
-  tmPrev[s.id]=rem;
+  tmPrev[s.id]=rem;tmPrevEnd[s.id]=remEnd;
  });
  // ---- main countdown ----
  const toServe=meal-now;
  $("tmMain").textContent=(toServe<0?"+":"")+dur(Math.abs(toServe));
  $("tmMainLabel").textContent=toServe>=0?"Until dinner is served":"Since dinner was served";
  $("tmMainSub").textContent=`Sit down at ${clock(meal)} on ${new Date(meal).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}`;
- // ---- next step ring ----
+ // ---- next task ring ----
  const nextIdx=sched.findIndex(s=>s.time>now),next=sched[nextIdx];
  const prevTime=nextIdx>0?sched[nextIdx-1].time:(next?Math.min(now,next.time-3600000):now);
  const ring=$("tmRing"),C=590.6;
  if(next){
-  const rem=next.time-now,frac=Math.min(1,Math.max(0,(now-prevTime)/Math.max(1,next.time-prevTime)));
-  $("tmNextCount").textContent=dur(rem,true);
+  const frac=Math.min(1,Math.max(0,(now-prevTime)/Math.max(1,next.time-prevTime)));
+  $("tmNextCount").textContent=dur(next.time-now,true);
   const sameTime=sched.filter(s=>s.time===next.time).length;
   $("tmNextTitle").textContent=next.title+(sameTime>1?` (+${sameTime-1} more)`:"");
   ring.style.strokeDashoffset=String(C*(1-frac));
- }else{$("tmNextCount").textContent="Done";$("tmNextTitle").textContent="Everything's served. Merry Christmas!";ring.style.strokeDashoffset="0";}
- const overdue=sched.filter(s=>s.time<=now&&!tm.done[s.id]);
- const soon=next&&next.time-now<=warnWindow;
+ }else{$("tmNextCount").textContent="Done";$("tmNextTitle").textContent="Everything's started. Merry Christmas!";ring.style.strokeDashoffset="0";}
+ const st={};sched.forEach(s=>st[s.id]=tmStatus(s,now,warnWindow));
+ const overdue=sched.filter(s=>st[s.id]==="overdue"),active=sched.filter(s=>st[s.id]==="active"),soon=sched.filter(s=>st[s.id]==="soon");
  $("tmClock").classList.toggle("alert",overdue.length>0&&toServe>-3600000);
- $("tmClock").classList.toggle("warn",!(overdue.length>0)&&!!soon);
+ $("tmClock").classList.toggle("warn",!overdue.length&&soon.length>0);
  // ---- mini stopwatches ----
  $("tmNow").textContent=clockSec(now);
  $("tmNowSub").textContent=tmSim?`Rehearsal clock · ${tmSim.speed}×`:"Live time";
- const tIn=meal-p.inAt*60000,tOut=meal-p.outAt*60000;
- if(now<tIn){$("tmTurkeyLabel").textContent="Turkey goes in";$("tmTurkey").textContent=dur(tIn-now);$("tmTurkeySub").textContent="in the oven at "+clock(tIn);}
- else if(now<tOut){$("tmTurkeyLabel").textContent="Turkey roasting";$("tmTurkey").textContent=dur(now-tIn);$("tmTurkeySub").textContent=`of ${p.C} min · out at ${clock(tOut)} (${dur(tOut-now,true)} left)`;}
- else if(now<meal){$("tmTurkeyLabel").textContent="Turkey resting";$("tmTurkey").textContent=dur(now-tOut);$("tmTurkeySub").textContent=`of ${p.R} min rest + carve`;}
- else{$("tmTurkeyLabel").textContent="Turkey";$("tmTurkey").textContent="Served";$("tmTurkeySub").textContent="";}
+ const tIn=meal-p.inAt*60000,tOut=meal-p.outAt*60000,tCarve=tOut+p.rest*60000;
+ const tk=(l,v,sub)=>{$("tmTurkeyLabel").textContent=l;$("tmTurkey").textContent=v;$("tmTurkeySub").textContent=sub;};
+ if(now<tIn)tk("Turkey goes in",dur(tIn-now),"in the oven at "+clock(tIn));
+ else if(now<tOut)tk("Turkey roasting",dur(now-tIn),`of ${p.C} min block · probe at ${clock(tOut-15*60000)}`);
+ else if(now<tCarve)tk("Turkey resting",dur(now-tOut),`of ${p.rest} min · ${dur(tCarve-now,true)} left · carve at ${clock(tCarve)}`);
+ else if(now<meal)tk("Carving & plating",dur(meal-now),"until sit-down");
+ else tk("Turkey","Served","");
  const [ovenT,ovenS]=tmOven(now,p,meal);$("tmOven").textContent=ovenT;$("tmOvenSub").textContent=ovenS;
  $("tmNextUp").innerHTML=nextUpHTML(sched.filter(s=>!tm.done[s.id]&&s.time>now).slice(0,2),now);
  tlNextUpTick(now);
  const doneN=sched.filter(s=>tm.done[s.id]).length;$("tmDone").textContent=`${doneN} / ${sched.length}`;
- $("tmDoneSub").textContent=overdue.length?`${overdue.length} waiting to be ticked`:"All caught up";
- // ---- simulation banner ----
+ $("tmDoneSub").textContent=overdue.length?`${overdue.length} overdue`:active.length?`${active.length} in progress`:"All caught up";
+ // ---- rehearsal banner ----
  $("tmSimBanner").classList.toggle("on",!!tmSim);
- if(tmSim)$("tmSimBanner").textContent=`Rehearsal mode: the clock is simulated at ${tmSim.speed}× speed, starting just before the first step. Press “Stop rehearsal” to return to real time.`;
- // ---- statuses: re-draw lists only when something changes, update countdowns every tick ----
- const status=s=>tm.done[s.id]?"done":s.time<=now?"due":s.time-now<=warnWindow?"soon":"todo";
- const sig=sched.map(s=>s.id+status(s)+s.time).join("|");
+ if(tmSim)$("tmSimBanner").textContent=`Rehearsal mode: the clock is simulated at ${tmSim.speed}× speed, starting just before the first task. Press “Stop rehearsal” to return to real time.`;
+ // ---- lists: re-draw only when a status changes; countdowns update every tick ----
+ const cls=x=>x==="overdue"?"due":x;
+ const sig=sched.map(s=>s.id+st[s.id]+s.time+s.end).join("|");
  if(sig!==tmSig){
   tmSig=sig;
-  $("tmSteps").innerHTML=sched.map(s=>{const st=status(s);return `<div class="tstep cat-${s.cat} ${st}" data-step="${s.id}"><input type="checkbox" data-tm-done="${s.id}" ${tm.done[s.id]?"checked":""} aria-label="Mark ${s.title} done"><div class="when mono">${clock(s.time)}</div><div><span class="tag">${catNames[s.cat]}</span><span class="ttl">${s.title}</span><div class="det">${s.detailText}</div></div><div class="count mono" data-count="${s.id}"></div></div>`;}).join("");
-  const focus=[...overdue,...sched.filter(s=>!tm.done[s.id]&&s.time>now&&s.time-now<=warnWindow)];
-  $("tmDoNow").innerHTML=focus.map(s=>`<div class="do-now-item ${s.time>now?"soon":""}"><div><small>${s.time>now?"Coming up":"Do now"} · ${clock(s.time)} · ${catNames[s.cat]}</small><b>${s.title}</b><small>${s.detailText}</small></div><button data-tm-done="${s.id}">Done ✓</button></div>`).join("");
+  $("tmSteps").innerHTML=sched.map(s=>`<div class="tstep cat-${s.cat} ${cls(st[s.id])}"><input type="checkbox" data-tm-done="${s.id}" ${tm.done[s.id]?"checked":""} aria-label="Mark ${s.title} done"><div class="when mono">${span(s)}</div><div><span class="tag">${catNames[s.cat]}</span><span class="ttl">${s.title}</span><div class="det">${s.detailText}</div></div><div class="count mono" data-count="${s.id}"></div></div>`).join("");
+  const focus=[...overdue,...active,...soon];
+  $("tmDoNow").innerHTML=focus.map(s=>{const x=st[s.id],lab=x==="overdue"?`Overdue · should have finished at ${clock(s.end)}`:x==="active"?`In progress · ${span(s)}`:`Coming up · ${span(s)}`;return `<div class="do-now-item ${x==="soon"?"soon":x==="active"?"active":""}"><div><small>${lab} · ${catNames[s.cat]}</small><b>${s.title}</b><small>${s.detailText}</small></div><button data-tm-done="${s.id}">Done ✓</button></div>`;}).join("");
   const upcoming=sched.filter(s=>!tm.done[s.id]);
-  $("tmTiles").innerHTML=upcoming.length?upcoming.map((s,i)=>{const st=status(s);const prevT=i>0?upcoming[i-1].time:null;return `<div class="tile cat-${s.cat} ${st}" title="${s.detailText.replace(/"/g,"&quot;")}"><div class="tile-head"><span>${catNames[s.cat]}</span><span class="tile-time mono">${clock(s.time)}</span></div><div class="tile-title">${s.title}</div><div class="tile-det">${s.detailText}</div><div class="tile-count mono"><small data-tile-label="${s.id}">Starts in</small><span data-tile-count="${s.id}">--:--:--</span></div><div class="tile-bar"><span data-tile-bar="${s.id}"></span></div><button data-tm-done="${s.id}">Done ✓</button></div>`;}).join(""):`<p class="tiles-empty">Everything's ticked off. Enjoy your dinner!</p>`;
-  const kt=[["Turkey out of fridge",p.inAt+60],["Oven on (220°C)",p.inAt+25],["Turkey in",p.inAt],["Oven down (180°C)",p.inAt-20],["Probe check",p.outAt+15],["Turkey out to rest",p.outAt],["Carve",10],["Sit down",0]];
+  $("tmTiles").innerHTML=upcoming.length?upcoming.map(s=>`<div class="tile cat-${s.cat} ${cls(st[s.id])}"><div class="tile-head"><span>${catNames[s.cat]}</span><span class="tile-time mono">${span(s)}</span></div><div class="tile-title">${s.title}</div><div class="tile-det">${s.detailText}</div><div class="tile-count mono"><small data-tile-label="${s.id}"></small><span data-tile-count="${s.id}"></span></div><div class="tile-bar"><span data-tile-bar="${s.id}"></span></div><button data-tm-done="${s.id}">Done ✓</button></div>`).join(""):`<p class="tiles-empty">Everything's ticked off. Enjoy your dinner!</p>`;
+  const kt=[["Kitchen set-up",420],["Oven on for turkey",p.inAt+15],["Turkey in",p.inAt],["Temperature decision",p.outAt+15],["Turkey out · potatoes in",p.outAt],["Carve",30],["Yorkshires in",25],["Sit down",0]];
   $("tmKeyTimes").innerHTML=kt.map(([l,a])=>`<div><span>${l}</span><b class="mono">${clock(meal-a*60000)}</b></div>`).join("");
-  $("tmPlanSummary").innerHTML=`<strong>Plan:</strong> ${tm.weight}kg crown → roast about <strong>${p.C} min</strong> (20 min at 220°C, then 180°C), then rest and carve for <strong>${p.R} min</strong>. Turkey in at <strong>${clock(tIn)}</strong>, out at <strong>${clock(tOut)}</strong>, and the first job starts at <strong>${clock(sched[0].time)}</strong>.`;
+  $("tmPlanSummary").innerHTML=`<strong>Plan:</strong> ${tm.weight}kg crown → roasting block of about <strong>${p.C} min</strong> at the pack temperature, then a protected <strong>${p.rest}-minute rest</strong>. Turkey in at <strong>${clock(tIn)}</strong>, temperature decision at <strong>${clock(tOut-15*60000)}</strong>, out by <strong>${clock(tOut)}</strong>, carve at <strong>${clock(tCarve)}</strong>. The first task starts at <strong>${clock(sched[0].time)}</strong>.`;
  }
- sched.forEach(s=>{const el=document.querySelector(`[data-count="${s.id}"]`);if(!el)return;const rem=s.time-now;el.textContent=tm.done[s.id]?"done":rem>0?dur(rem):(rem>-60000?"NOW":"+"+dur(-rem));});
- // tile countdowns: bar fills over the hour before each task is due
- sched.forEach(s=>{const c=document.querySelector(`[data-tile-count="${s.id}"]`);if(!c)return;const rem=s.time-now;
-  c.textContent=rem>0?dur(rem):"+"+dur(-rem);
-  document.querySelector(`[data-tile-label="${s.id}"]`).textContent=rem>0?"Starts in":rem>-60000?"Do it now":"Overdue by";
-  document.querySelector(`[data-tile-bar="${s.id}"]`).style.width=(rem<=0?100:Math.max(0,Math.min(100,(1-rem/3600000)*100)))+"%";});
+ sched.forEach(s=>{
+  const [lab,val]=tmCountText(s,now,st[s.id]);
+  const c=document.querySelector(`[data-count="${s.id}"]`);if(c)c.textContent=st[s.id]==="active"&&s.dur>0?"ends "+dur(s.end-now,true):val;
+  const t=document.querySelector(`[data-tile-count="${s.id}"]`);if(!t)return;
+  t.textContent=val;document.querySelector(`[data-tile-label="${s.id}"]`).textContent=lab;
+  const rem=s.time-now,pct=st[s.id]==="active"&&s.dur>0?(now-s.time)/(s.end-s.time)*100:rem<=0?100:(1-rem/3600000)*100;
+  document.querySelector(`[data-tile-bar="${s.id}"]`).style.width=Math.max(0,Math.min(100,pct))+"%";
+ });
 }
-tmFillInputs();
+// The "Cooking timeline" tab is generated from the same run sheet (editable there; saved separately).
+function tlDefaultsFromRunSheet(){
+ const p=tmPlan();
+ return tmStepDefs.map(s=>({s,at:s.at(p),d:s.dur(p)})).filter(x=>x.d>0).map(({s,at,d})=>({id:s.id,name:s.title.replace(/^[A-Z ]+: /,m=>m.charAt(0)+m.slice(1).toLowerCase()),detail:(typeof s.detail==="function"?s.detail(p):s.detail).split(". ")[0].replace(/\.$/,""),duration:d,finishBefore:at-d,kind:s.id==="t-rest"?"rest":s.cat==="prep"?"prep":"cook",done:false}));
+}
+timelineTasks=tlDefaultsFromRunSheet();
+if(!localStorage.getItem("xmasTimeline2"))timelineState=timelineTasks.map(t=>({...t}));
+tmFillInputs();tmRenderChecklists();
 $("mealTime").value=tm.time;$("mealDate").value=tm.date;
 setInterval(tmTick,250);
 
