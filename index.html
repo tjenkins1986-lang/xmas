@@ -117,6 +117,18 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 .key-times b{display:block;font-size:22px;color:var(--green)}
 .key-times span{font-size:12px;color:var(--muted)}
 .tsteps{display:grid;gap:7px}
+.next-up-list{display:grid;gap:6px;margin-top:6px}
+.next-up-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(49,92,70,.15);padding-top:6px}
+.next-up-item:first-child{border-top:0;padding-top:0}
+.next-up-item .nu-title{font-weight:700;line-height:1.25;font-size:14px}
+.next-up-item .nu-at{display:block;font-size:12px;opacity:.75;font-weight:400}
+.next-up-item .nu-count{font-weight:700;font-size:20px;white-space:nowrap}
+.stat .nu-count{color:var(--green)}
+.stat-next{grid-column:1/-1}.stat-next .next-up-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:24px}.stat-next .next-up-item{border-top:0;padding-top:0}
+.mini-next{grid-column:span 2}
+.mini .nu-at{text-transform:none;letter-spacing:0;font-size:12px;font-weight:400}
+.mini-next .next-up-item{border-top-color:rgba(255,255,255,.14)}
+@media(max-width:700px){.mini-next{grid-column:1/-1}}
 @media(max-width:700px){.toasts{left:10px;right:10px;bottom:10px;width:auto;gap:6px}.toast{padding:9px 12px}.toast .toast-actions{margin-top:5px}.toast:nth-child(n+3){display:none}.tiles{grid-template-columns:1fr 1fr}.tile .tile-det{display:none}.tile .tile-count{font-size:22px}.tile button{position:static;margin-top:6px}}
 .tstep{display:grid;grid-template-columns:24px 62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-left:6px solid var(--cat,var(--green));border-radius:10px;background:#fff}
 .tstep .when{font-weight:700;font-size:16px}
@@ -252,6 +264,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
    <div class="stat"><span class="sub">First scheduled task</span><strong id="firstStart">08:00</strong></div>
    <div class="stat"><span class="sub">Tasks completed</span><strong id="timelineDone">0 / 0</strong></div>
    <div class="stat"><span class="sub">Target serve</span><strong id="timelineServe">15:00</strong></div>
+   <div class="stat stat-next"><span class="sub">Next up</span><div class="next-up-list" id="tlNextUp"></div></div>
   </div>
  </div>
  <div class="card">
@@ -309,6 +322,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
    <div class="mini"><span id="tmTurkeyLabel">Turkey</span><b class="mono" id="tmTurkey">--:--:--</b><small id="tmTurkeySub"></small></div>
    <div class="mini"><span>Oven should be</span><b id="tmOven">Off</b><small id="tmOvenSub"></small></div>
    <div class="mini"><span>Steps done</span><b class="mono" id="tmDone">0 / 0</b><small id="tmDoneSub"></small></div>
+   <div class="mini mini-next"><span>Next up</span><div class="next-up-list" id="tmNextUp"></div></div>
   </div>
   <div class="do-now" id="tmDoNow"></div>
  </div>
@@ -640,6 +654,16 @@ function tmOven(now,p,meal){
  if(at>-15)return ["Off","Switch off once everything's out"];
  return ["Off",""];
 }
+function nextUpHTML(items,now){
+ if(!items.length)return `<div class="next-up-item"><span class="nu-title">Nothing left to start. Enjoy dinner!</span></div>`;
+ return items.map(x=>`<div class="next-up-item"><div class="nu-title">${x.title}<span class="nu-at">Starts at ${clock(x.time)}</span></div><div class="nu-count mono">${dur(x.time-now)}</div></div>`).join("");
+}
+// "Next up" for the Cooking timeline tab: the next 2 unticked tasks by start time.
+function tlNextUpTick(now){
+ const meal=tmMeal();
+ const items=timelineState.filter(t=>!t.done).map(t=>({title:t.name,time:meal-(t.finishBefore+t.duration)*60000})).filter(x=>x.time>now).sort((a,b)=>a.time-b.time).slice(0,2);
+ $("tlNextUp").innerHTML=nextUpHTML(items,now);
+}
 function tmTick(){
  const now=tmNow(),meal=tmMeal(),p=tmPlan(),sched=tmSchedule(),leads=tmLeads(),warnWindow=(leads[0]||5)*60000;
  // ---- warnings and alerts: fire when a threshold is crossed between two ticks ----
@@ -680,6 +704,8 @@ function tmTick(){
  else if(now<meal){$("tmTurkeyLabel").textContent="Turkey resting";$("tmTurkey").textContent=dur(now-tOut);$("tmTurkeySub").textContent=`of ${p.R} min rest + carve`;}
  else{$("tmTurkeyLabel").textContent="Turkey";$("tmTurkey").textContent="Served";$("tmTurkeySub").textContent="";}
  const [ovenT,ovenS]=tmOven(now,p,meal);$("tmOven").textContent=ovenT;$("tmOvenSub").textContent=ovenS;
+ $("tmNextUp").innerHTML=nextUpHTML(sched.filter(s=>!tm.done[s.id]&&s.time>now).slice(0,2),now);
+ tlNextUpTick(now);
  const doneN=sched.filter(s=>tm.done[s.id]).length;$("tmDone").textContent=`${doneN} / ${sched.length}`;
  $("tmDoneSub").textContent=overdue.length?`${overdue.length} waiting to be ticked`:"All caught up";
  // ---- simulation banner ----
